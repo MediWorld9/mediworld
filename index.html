@@ -123,7 +123,7 @@ async function runSearch(q){
  if(!term){status.textContent='Please enter a medicine name.';out.innerHTML='';return;}
  status.textContent='Searching official FDA label records…';out.innerHTML='';
  let local=localRecords.filter(r=>[r.brand_name,r.generic_name,r.strength,r.country].some(v=>String(v||'').toLowerCase().includes(term.toLowerCase())));
- const examples=sampleSearch(term);
+ const exampleHtml=examples.map(d=>sampleCard(d)).join('');
  let fda=[];
  try{
   const safe=term.replace(/["\\]/g,'');
