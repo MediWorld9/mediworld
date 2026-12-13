@@ -86,7 +86,7 @@ const FDA='https://api.fda.gov/drug/label.json';
 const FDA_SOURCE='https://open.fda.gov/apis/drug/label/';
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function setNav(page){document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));}
-function sampleCard(d){return `<button class="drug" data-sample="${esc(d.name)}"><b>${esc(d.name)}</b><div class="small">${esc(d.generic)}</div><span class="pill">${esc(d.category)}</span></button>`;}
+function sampleCard(d){return `<button class="drug" data-sample="${esc(d.name)}"><div class="small">Original product photo: not yet verified</div><b>${esc(d.name)}</b><div class="small">${esc(d.generic)}</div><span class="pill">${esc(d.category)}</span></button>`;}
 function renderHome(){
  app.innerHTML=`<section class="hero"><h1>Find trusted medicine information</h1><p>Search by medicine name or active ingredient.</p><div class="searchrow"><input id="homeQuery" placeholder="Enter medicine name…" aria-label="Search medicine"><button class="primary" id="homeSearch">Search</button></div></section><section class="section"><h2>Explore categories</h2><div class="grid">${categories.map(([n,e])=>`<button class="card category" data-category="${esc(n)}"><span class="emoji">${e}</span>${esc(n)}</button>`).join('')}</div></section><section class="section card"><h2>Popular example medicines</h2><div class="results">${samples.slice(0,4).map(sampleCard).join('')}</div></section><div class="warning">Medical safety: This prototype is for education only. It is not a diagnosis, prescription or personal dosing tool. Confirm medicine information with a qualified pharmacist or doctor.</div>`;
  document.getElementById('homeSearch').onclick=()=>renderSearch(document.getElementById('homeQuery').value);
@@ -149,15 +149,17 @@ async function runSearch(q){
  document.querySelectorAll('[data-fda]').forEach(b=>b.onclick=()=>showFDA(fda[Number(b.dataset.fda)]));
 }
 function showLocal(r){
- const fields=[['Generic name',r.generic_name],['Strength',r.strength],['Dosage form',r.dosage_form],['Country',r.country],['Manufacturer',r.manufacturer],['Uses',r.uses],['Warnings',r.warnings],['Side effects',r.side_effects],['Interactions',r.interactions],['Dosage label text',r.dosage_label]];
- showDetails(r.brand_name||r.generic_name,fields,r.source_name,r.source_url,r.last_verified);
+ const fields=[['Company',r.manufacturer],['What it is used for',r.uses],['Potential benefits',r.benefits],['Possible side effects / harms',r.side_effects],['Warnings',r.warnings]];
+ showDetails(r.brand_name||r.generic_name,fields,r.source_name,r.source_url,r.last_verified,r);
 }
 function showFDA(r){
- const fields=[['Active ingredient / generic name',r.generic],['Uses stated on label',r.uses],['Warnings and precautions',r.warnings],['Possible adverse reactions',r.effects],['Dosage and administration — label text',r.dosage],['Drug interactions',r.interactions]];
- showDetails(r.name,fields,'U.S. FDA openFDA',FDA_SOURCE,r.updated);
+ const fields=[['Company',r.manufacturer],['What it is used for',r.uses],['Potential benefits',r.uses],['Possible side effects / harms',r.effects],['Warnings',r.warnings]];
+ showDetails(r.name,fields,'U.S. FDA openFDA',FDA_SOURCE,r.updated,null);
 }
-function showDetails(name,fields,source,url,date){
- app.innerHTML=`<button class="secondary" id="back">← Back to results</button><section class="card section"><div style="font-size:28px">💊</div><h1>${esc(name)}</h1>${fields.filter(x=>x[1]).map(([h,v])=>`<div class="detailblock"><h3>${esc(h)}</h3><p class="muted" style="white-space:pre-wrap">${esc(v)}</p></div>`).join('')}<div class="detailblock small">Source: ${esc(source||'Not provided')}<br>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Open source</a>`:''}<br>Record date: ${esc(date||'Not supplied')}</div><div class="danger section">This is source-label information, not a diagnosis or personal medical advice. Do not use it to choose a dose. Confirm the exact product, strength and country label with a pharmacist or doctor.</div></section>`;
+function showDetails(name,fields,source,url,date,record=null){
+ const imageOk=!!(record&&record.image_verified===true&&record.image_url&&record.image_source_url);
+ const photo=imageOk?`<img src="${esc(record.image_url)}" alt="Verified product image for ${esc(name)}" style="width:100%;max-width:260px;max-height:220px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:white;padding:8px" referrerpolicy="no-referrer"><p class="small">Product image source: <a href="${esc(record.image_source_url)}" target="_blank" rel="noopener">verify image source</a></p>`:`<div class="upload" style="max-width:300px"><b>Original product photo unavailable</b><p class="small">A real product image will appear here only after its exact brand and manufacturer are verified.</p></div>`;
+ app.innerHTML=`<button class="secondary" id="back">← Back to results</button><section class="card section">${photo}<h1>${esc(name)}</h1>${fields.filter(x=>x[1]).map(([h,v])=>`<div class="detailblock"><h3>${esc(h)}</h3><p class="muted" style="white-space:pre-wrap">${esc(v)}</p></div>`).join('')}<div class="detailblock small">Source: ${esc(source||'Not provided')}<br>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Open source</a>`:''}<br>Record date: ${esc(date||'Not supplied')}</div><div class="danger section">This information is for education only, not personal medical advice. Benefits and side effects depend on the exact product and person. Ask a pharmacist or doctor before use.</div></section>`;
  document.getElementById('back').onclick=()=>renderSearch(lastTerm);
 }
 function renderPhoto(){
