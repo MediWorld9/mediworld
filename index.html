@@ -65,10 +65,6 @@ input,select{border:1px solid var(--line);border-radius:12px;padding:13px;backgr
 (function(){
 'use strict';
 const app=document.getElementById('app');
- app.addEventListener('click',e=>{
-  const card=e.target.closest('[data-sample]');
-  if(card){e.preventDefault();showSample(card.dataset.sample);}
- });
 const categories=[['Pain relief','💊'],['Allergy','🌿'],['Antibiotics','🧫'],['Diabetes','🩸'],['Heart health','❤️'],['Vitamins','☀️']];
 const samples=[
 {name:'Paracetamol',generic:'Acetaminophen',category:'Pain relief'},
@@ -99,10 +95,32 @@ function sampleSearch(q){
  return samples.filter(d=>(d.name+' '+d.generic+' '+d.category).toLowerCase().includes(t));
 }
 function bindSampleCards(){document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>showSample(b.dataset.sample));}
-function showSample(name){
+async function showSample(name){
  const d=samples.find(x=>x.name===name); if(!d)return;
+ lastTerm=d.generic;
  setNav('search');
- renderSearch(d.generic);
+ app.innerHTML=`<button class="secondary" id="back">← Back</button><section class="card section"><h1>${esc(d.name)}</h1><p class="muted">${esc(d.generic)}</p><p id="sampleStatus" class="muted">Searching official medicine labels…</p></section>`;
+ document.getElementById('back').onclick=()=>renderHome();
+ const queries=[`openfda.generic_name:${d.generic.toLowerCase()}`,`openfda.substance_name:${d.generic.toLowerCase()}`,`openfda.brand_name:${d.name.toLowerCase()}`];
+ let records=[];
+ for(const search of queries){
+  try{
+   const url=FDA+'?'+new URLSearchParams({search,limit:'10'});
+   const controller=new AbortController();
+   const timer=setTimeout(()=>controller.abort(),12000);
+   const res=await fetch(url,{signal:controller.signal});clearTimeout(timer);
+   if(!res.ok)continue;
+   const data=await res.json();
+   if(Array.isArray(data.results)&&data.results.length){records=data.results.map(normalizeRecord);break;}
+  }catch(err){/* try the next official-label search */}
+ }
+ if(!document.getElementById('sampleStatus'))return;
+ if(records.length){
+  const preferred=records.find(r=>r.uses||r.effects||r.warnings)||records[0];
+  showFDA(preferred);
+ }else{
+  document.getElementById('sampleStatus').textContent='No matching official FDA label was found. This sample does not yet have verified company, use and side-effect details in MediWorld. Try Medicine search with the active ingredient or consult a pharmacist.';
+ }
 }
 function renderSearch(q=''){
  lastTerm=q;
