@@ -144,9 +144,13 @@ async function runSearch(q){
  const term=(q||'').trim();lastTerm=term;
  const status=document.getElementById('status'),out=document.getElementById('results');
  if(!term){status.textContent='Please enter a medicine name.';out.innerHTML='';return;}
- status.textContent='Searching available Bangladesh records and U.S. FDA labels…';out.innerHTML='';
+ status.textContent='Loading Bangladesh medicine catalogue…';out.innerHTML='';
+ await localDatabaseReady;
+ if(!document.getElementById('status'))return;
  const selectedType=document.getElementById('medicineType')?.value||'';
- let local=localRecords.filter(r=>{const values=[r.brand_name,r.generic_name,r.strength,r.country,r.medicine_type,r.dosage_form,r.manufacturer,r.dar_number,r.category,r.alternate_names].flat().join(' ').toLowerCase();const typeOk=!selectedType||String(r.medicine_type||'').toLowerCase()===selectedType;return typeOk&&values.includes(term.toLowerCase());});
+ const needle=term.toLocaleLowerCase();
+ let local=localRecords.filter(r=>{const values=[r.brand_name,r.generic_name,r.strength,r.country,r.medicine_type,r.dosage_form,r.manufacturer,r.dar_number,r.category,...(Array.isArray(r.alternate_names)?r.alternate_names:[])].filter(Boolean).join(' ').toLocaleLowerCase();const typeOk=!selectedType||String(r.medicine_type||'').toLowerCase()===selectedType;return typeOk&&values.includes(needle);});
+ status.textContent='Searching available Bangladesh records and U.S. FDA labels…';
  const examples=sampleSearch(term);
  const exampleHtml=examples.map(d=>sampleCard(d)).join('');
  let fda=[];
@@ -211,10 +215,18 @@ document.getElementById('homeSearch').onclick=()=>renderSearch(document.getEleme
 document.getElementById('homeQuery').onkeydown=e=>{if(e.key==='Enter')renderSearch(e.target.value);};
 document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>renderSearch(b.dataset.category));
 async function loadLocal(){
- try{const res=await fetch('./MediWorld_Database_Template.json',{cache:'no-store'});if(res.ok){const data=await res.json();localRecords=Array.isArray(data.records)?data.records:[];}}
- catch(e){console.info('Optional local database file not loaded.');}
+ try{
+  const res=await fetch('./MediWorld_Database_Template.json?v=1.1',{cache:'no-store'});
+  if(!res.ok)throw new Error('Database HTTP '+res.status);
+  const data=await res.json();
+  localRecords=Array.isArray(data.records)?data.records:[];
+  console.info('MediWorld Bangladesh catalogue loaded:',localRecords.length,'records');
+ }catch(e){
+  localRecords=[];
+  console.error('Bangladesh medicine catalogue could not be loaded:',e);
+ }
 }
-loadLocal();
+const localDatabaseReady=loadLocal();
 renderHome();
 })();
 </script>
