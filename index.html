@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#087fb8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<!-- MediWorld build: sample-click-fix-20261214 -->
 <title>MediWorld — Medicine Information</title>
 <style>
 :root{--blue:#087fb8;--navy:#083b5c;--teal:#16a6a0;--bg:#f3f8fb;--ink:#163247;--muted:#617887;--line:#dce8ee}
@@ -94,7 +98,7 @@ function sampleSearch(q){
  const t=q.toLowerCase().trim();
  return samples.filter(d=>(d.name+' '+d.generic+' '+d.category).toLowerCase().includes(t));
 }
-function bindSampleCards(){document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>showSample(b.dataset.sample));}
+function bindSampleCards(){document.querySelectorAll('[data-sample]').forEach(b=>{b.onclick=null;b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();showSample(b.dataset.sample);},{once:true});});}
 async function showSample(name){
  const d=samples.find(x=>x.name===name); if(!d)return;
  lastTerm=d.generic;
