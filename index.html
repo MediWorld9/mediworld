@@ -138,7 +138,7 @@ function renderSearch(q=''){
 function normalizeRecord(r){
  const f=r.openfda||{};
  const txt=v=>Array.isArray(v)?v.filter(Boolean).join('\\n\\n'):String(v||'');
- return {name:txt(f.brand_name)||txt(f.generic_name)||'Medicine label',generic:txt(f.generic_name)||txt(f.substance_name),manufacturer:txt(f.manufacturer_name),uses:txt(r.indications_and_usage)||txt(r.purpose),warnings:txt(r.warnings)||txt(r.warnings_and_cautions),effects:txt(r.adverse_reactions),dosage:txt(r.dosage_and_administration),interactions:txt(r.drug_interactions),updated:r.effective_time||'',id:txt(f.set_id)||txt(r.id)};
+ return {name:txt(f.brand_name)||txt(f.generic_name)||'Medicine label',generic:txt(f.generic_name)||txt(f.substance_name),manufacturer:txt(f.manufacturer_name),uses:txt(r.indications_and_usage)||txt(r.purpose),warnings:txt(r.warnings)||txt(r.warnings_and_cautions),effects:txt(r.adverse_reactions),dosage:txt(r.dosage_and_administration),interactions:txt(r.drug_interactions),updated:r.effective_time||'',id:txt(f.set_id)||txt(r.id),image_url:r.image_url||f.image_url||'',image_source_url:r.image_source_url||f.image_source_url||'',image_verified:r.image_verified===true||f.image_verified===true};
 }
 async function runSearch(q){
  const term=(q||'').trim();lastTerm=term;
@@ -181,7 +181,7 @@ function showLocal(r){
 }
 function showFDA(r){
  const fields=[['Company',r.manufacturer],['What it is used for',r.uses],['Potential benefits',r.uses],['Possible side effects / harms',r.effects],['Warnings',r.warnings]];
- showDetails(r.name,fields,'U.S. FDA openFDA',FDA_SOURCE,r.updated,null);
+ showDetails(r.name,fields,'U.S. FDA openFDA',FDA_SOURCE,r.updated,r);
 }
 function showDetails(name,fields,source,url,date,record=null){
  const imageOk=!!(record&&record.image_verified===true&&record.image_url&&record.image_source_url);
