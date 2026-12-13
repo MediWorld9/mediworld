@@ -101,8 +101,8 @@ function sampleSearch(q){
 function bindSampleCards(){document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>showSample(b.dataset.sample));}
 function showSample(name){
  const d=samples.find(x=>x.name===name); if(!d)return;
- app.innerHTML=`<button class="secondary" id="back">← Back to results</button><section class="card section"><h1>${esc(d.name)}</h1><p class="muted">${esc(d.generic)}</p><div class="warning">This is an illustrative example only. It is not a verified product label and does not provide dosage advice. Check the exact product label and consult a pharmacist or doctor.</div></section>`;
- document.getElementById('back').onclick=()=>renderSearch(lastTerm);
+ setNav('search');
+ renderSearch(d.generic);
 }
 function renderSearch(q=''){
  lastTerm=q;
@@ -147,6 +147,11 @@ async function runSearch(q){
  else if(!examples.length&&!status.textContent.includes('unavailable'))status.textContent='No matching FDA label was found. This does not mean the medicine is unsafe or unavailable.';
  document.querySelectorAll('[data-local]').forEach(b=>b.onclick=()=>showLocal(local[Number(b.dataset.local)]));
  document.querySelectorAll('[data-fda]').forEach(b=>b.onclick=()=>showFDA(fda[Number(b.dataset.fda)]));
+ const selectedSample=samples.find(d=>d.generic.toLowerCase()===term.toLowerCase()||d.name.toLowerCase()===term.toLowerCase());
+ if(selectedSample){
+  if(fda.length){showFDA(fda[0]);}
+  else{status.textContent='No matching official FDA label was found for this sample. Try another spelling or check a local product leaflet.';}
+ }
 }
 function showLocal(r){
  const fields=[['Company',r.manufacturer],['What it is used for',r.uses],['Potential benefits',r.benefits],['Possible side effects / harms',r.side_effects],['Warnings',r.warnings]];
