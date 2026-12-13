@@ -106,10 +106,11 @@ function showSample(name){
 }
 function renderSearch(q=''){
  lastTerm=q;
- app.innerHTML=`<section class="card"><h2>Search medicine labels</h2><p class="muted">Search U.S. FDA product-label records by brand or generic name, plus uploaded MediWorld records if available.</p><div class="searchrow"><input id="query" placeholder="e.g. acetaminophen, ibuprofen…" value="${esc(q)}"><button class="primary" id="searchBtn">Search</button></div><p class="small">Live source: U.S. FDA drug product labels. Results depend on country and database coverage.</p><div id="status" class="muted section">Enter a medicine name to search.</div><div id="results" class="results"></div><div class="warning section">A label record is not a personal recommendation. Never use this page to choose a dose or change treatment without a pharmacist or doctor.</div></section>`;
+ app.innerHTML=`<section class="card"><h2>Search medicine labels</h2><p class="muted">বাংলাদেশি রেকর্ড (যদি যোগ করা থাকে) এবং U.S. FDA label—দুই জায়গায় খুঁজুন।</p><label for="medicineType" class="small">Medicine system / ওষুধের ধরন</label><select id="medicineType"><option value="">All systems / সব ধরন</option><option value="allopathic">Allopathic / এলোপ্যাথিক</option><option value="unani">Unani / ইউনানি</option><option value="ayurvedic">Ayurvedic / আয়ুর্বেদিক</option><option value="homeopathic">Homeopathic / হোমিওপ্যাথিক</option><option value="biochemic">Biochemic / বায়োকেমিক</option><option value="herbal">Herbal / হারবাল</option></select><div class="searchrow"><input id="query" placeholder="Brand, generic, manufacturer…" value="${esc(q)}"><button class="primary" id="searchBtn">Search</button></div><p class="small">Bangladesh sources: DGDA registers and DGHS national drug terminology. No official public search API has been connected yet.</p><div id="status" class="muted section">Enter a medicine name to search.</div><div id="results" class="results"></div><div class="small section">Official Bangladesh references: <a href="https://dgda.gov.bd/" target="_blank" rel="noopener">DGDA</a> · <a href="https://fhir.dghs.gov.bd/core/0.4.6/ValueSet-dgda-registered-drugs.html" target="_blank" rel="noopener">DGHS registered-drugs terminology</a>.</div><div class="warning section">A label record is not a personal recommendation. Never use this page to choose a dose or change treatment without a pharmacist or doctor.</div></section>`;
  const input=document.getElementById('query');
  document.getElementById('searchBtn').onclick=()=>runSearch(input.value);
- input.onkeydown=e=>{if(e.key==='Enter')runSearch(input.value);};
+ document.getElementById('medicineType').onchange=()=>runSearch(input.value);
+ input.onkeydown=e=>{if(e.key==='Enter')runSearch(e.target.value);};
  if(q)runSearch(q);
 }
 function normalizeRecord(r){
@@ -121,8 +122,9 @@ async function runSearch(q){
  const term=(q||'').trim();lastTerm=term;
  const status=document.getElementById('status'),out=document.getElementById('results');
  if(!term){status.textContent='Please enter a medicine name.';out.innerHTML='';return;}
- status.textContent='Searching official FDA label records…';out.innerHTML='';
- let local=localRecords.filter(r=>[r.brand_name,r.generic_name,r.strength,r.country].some(v=>String(v||'').toLowerCase().includes(term.toLowerCase())));
+ status.textContent='Searching available Bangladesh records and U.S. FDA labels…';out.innerHTML='';
+ const selectedType=document.getElementById('medicineType')?.value||'';
+ let local=localRecords.filter(r=>{const values=[r.brand_name,r.generic_name,r.strength,r.country,r.medicine_type,r.dosage_form,r.manufacturer,r.dar_number,r.category,r.alternate_names].flat().join(' ').toLowerCase();const typeOk=!selectedType||String(r.medicine_type||'').toLowerCase()===selectedType;return typeOk&&values.includes(term.toLowerCase());});
  const examples=sampleSearch(term);
  const exampleHtml=examples.map(d=>sampleCard(d)).join('');
  let fda=[];
@@ -138,7 +140,7 @@ async function runSearch(q){
  }catch(e){status.textContent='FDA search is temporarily unavailable. Showing local matches, if any.';}
  liveRecords=fda;
  const seen=new Set();fda=fda.filter(r=>{const k=r.name+'|'+r.generic+'|'+r.id;if(seen.has(k))return false;seen.add(k);return true;});
- const localHtml=local.map((r,i)=>`<button class="drug" data-local="${i}"><b>${esc(r.brand_name||r.generic_name)}</b><div class="small">${esc(r.generic_name||'')}</div><div class="small">${esc(r.country||'')}</div><span class="pill">MediWorld record</span></button>`).join('');
+ const localHtml=local.map((r,i)=>`<button class="drug" data-local="${i}"><b>${esc(r.brand_name||r.generic_name)}</b><div class="small">${esc(r.generic_name||'')}</div><div class="small">${esc(r.medicine_type||'Bangladesh medicine')} · ${esc(r.strength||'')}</div><div class="small">${esc(r.country||'Bangladesh')} · ${esc(r.manufacturer||'')}</div><span class="pill">MediWorld record</span></button>`).join('');
  const fdaHtml=fda.map((r,i)=>`<button class="drug" data-fda="${i}"><b>${esc(r.name)}</b><div class="small">${esc(r.generic)}</div><div class="small">${esc(r.manufacturer)}</div><span class="pill">U.S. FDA label</span></button>`).join('');
  out.innerHTML=exampleHtml+localHtml+fdaHtml||'<p class="muted">No matching record found. Try the active ingredient or another spelling.</p>';
  if(examples.length||local.length||fda.length)status.textContent=`Found ${examples.length+local.length+fda.length} record(s). Select one to view details.`;
