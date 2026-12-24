@@ -43,7 +43,7 @@ input,select{border:1px solid var(--line);border-radius:12px;padding:13px;backgr
 .warning{background:#fff5e8;border:1px solid #f3d6a9;color:#694512;border-radius:13px;padding:14px;font-size:14px}
 .danger{background:#fff0f0;border:1px solid #f1cccc;color:#762b2b;border-radius:13px;padding:14px;font-size:14px}
 .upload{border:2px dashed #9fc7d8;border-radius:15px;padding:22px;text-align:center;background:#f8fcfe}
-.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:24px}
+.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;margin-top:24px;background:#083b5c;color:#d7e4ec;border-radius:18px} .footerlinks{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:14px}.footerlinks button{border:0;border-top:1px solid #ffffff12;background:transparent;color:#d7e4ec;padding:13px 10px;width:min(100%,420px);font:inherit;font-size:14px}.footerlinks button:hover{color:white;text-decoration:underline}.info-overlay{position:fixed;inset:0;background:#071c2ddd;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}.info-panel{background:white;color:var(--ink);width:min(100%,620px);max-height:85vh;overflow:auto;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0005}.info-panel h2{color:#104967}.info-panel .close-info{float:right;border:0;border-radius:10px;padding:8px 12px;background:#e8f5fa;color:#104967;font-weight:700}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.results{grid-template-columns:1fr}.shell{padding:12px}.hero{padding:18px}}
 @media(max-width:440px){.grid{grid-template-columns:1fr}.searchrow{flex-direction:column}.brand{font-size:24px}}
 </style>
@@ -63,7 +63,8 @@ input,select{border:1px solid var(--line);border-radius:12px;padding:13px;backgr
 <section class="section card"><h2>Popular example medicines</h2><div class="results" id="popular"></div></section>
 <div class="warning">Medical safety: This prototype is for education only. It is not a diagnosis, prescription or personal dosing tool. Always check the official leaflet and ask a qualified healthcare professional before taking or changing medicine.</div>
 </main>
-<footer>MediWorld · MVP prototype · Information coverage is limited and must be verified with a pharmacist or doctor.</footer>
+<footer><div>© MediWorld</div><div class="footerlinks" aria-label="Footer information"><button type="button" data-info="about">About Us</button><button type="button" data-info="privacy">Privacy Policy</button><button type="button" data-info="disclaimer">Disclaimer</button><button type="button" data-info="terms">Terms of Use</button><button type="button" data-info="mobile">Mobile App</button></div></footer>
+<div id="infoOverlay" class="info-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="infoTitle"><section class="info-panel"><button class="close-info" id="closeInfo" type="button">Close ✕</button><h2 id="infoTitle">MediWorld</h2><div id="infoBody"></div></section></div>
 </div>
 <script>
 (function(){
@@ -76,6 +77,23 @@ let liveRecords=[];
 let localRecords=[];
 let lastTerm='';
 
+const infoPages={
+ about:{title:'About Us',body:'<p>MediWorld is a medicine-information project designed to help people explore medicine names and learn where to verify product information.</p><p>Our catalogue is a work in progress. It is not a government medicine registry and does not replace advice from a qualified pharmacist or doctor.</p>'},
+ privacy:{title:'Privacy Policy',body:'<p>This prototype stores saved medicine names in your browser using local storage. The photo lookup feature currently previews the selected image in your browser and does not identify the medicine.</p><p>Do not enter private medical details or upload sensitive documents. This prototype has not been independently audited as a production privacy service.</p>'},
+ disclaimer:{title:'Disclaimer',body:'<p>MediWorld is for general educational information only. It does not provide diagnosis, treatment, prescriptions or personal dosage instructions.</p><p>Medicine details may be incomplete, unavailable or not verified for the exact brand, strength or manufacturer. Always read the official package leaflet and consult a qualified healthcare professional.</p><p>In an emergency, seek urgent medical care.</p>'},
+ terms:{title:'Terms of Use',body:'<p>Use MediWorld responsibly and only as an educational reference. Do not rely on this prototype to start, stop, combine or change medicines.</p><p>You are responsible for checking information with official product documents and qualified healthcare professionals. Content and features may change or be unavailable without notice.</p>'},
+ mobile:{title:'MediWorld Mobile App',body:'<p>The Android and iPhone apps are not available yet. MediWorld is currently provided as a website. Please use this website while mobile-app development is in progress.</p>'}
+};
+function openInfo(key){
+ const page=infoPages[key];if(!page)return;
+ document.getElementById('infoTitle').textContent=page.title;
+ document.getElementById('infoBody').innerHTML=page.body;
+ document.getElementById('infoOverlay').classList.remove('hidden');
+}
+document.querySelectorAll('[data-info]').forEach(b=>b.addEventListener('click',()=>openInfo(b.dataset.info)));
+document.getElementById('closeInfo').onclick=()=>document.getElementById('infoOverlay').classList.add('hidden');
+document.getElementById('infoOverlay').addEventListener('click',e=>{if(e.target.id==='infoOverlay')e.currentTarget.classList.add('hidden');});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('infoOverlay').classList.add('hidden');});
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function setNav(page){document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===page));}
 function sampleCard(d){return `<button class="drug" data-sample="${esc(d.name)}"><div class="small">Original product photo: not yet verified</div><b>${esc(d.name)}</b><div class="small">${esc(d.generic)}</div><span class="pill">${esc(d.category)}</span></button>`;}
