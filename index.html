@@ -186,7 +186,7 @@ document.getElementById('homeQuery').onkeydown=e=>{if(e.key==='Enter')renderSear
 document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>renderSearch(b.dataset.category));
 async function loadLocal(){
  try{
-  const res=await fetch('./MediWorld_Database_Template.json?v=1.1',{cache:'no-store'});
+  const res=await fetch('./MediWorld_Bangladesh_Medicine_Database%20(1).json?v=1.2',{cache:'no-store'});
   if(!res.ok)throw new Error('Database HTTP '+res.status);
   const data=await res.json();
   localRecords=Array.isArray(data.records)?data.records:[];
