@@ -19,7 +19,7 @@ button{cursor:pointer}
 .shell{max-width:1100px;margin:auto;padding:18px}
 header{background:linear-gradient(120deg,#064d79,#0797b2);color:white;border-radius:22px;padding:24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{font-size:28px;font-weight:850}.tagline{opacity:.9}.cross{font-size:42px}
-.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 12px;flex-wrap:wrap}
+.global-search{position:sticky;top:0;z-index:20;display:flex;gap:8px;padding:10px;margin:12px 0;background:#ffffffed;backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:15px;box-shadow:0 5px 18px #123b5010}.global-search input{flex:1;border-radius:11px;padding:11px 13px}.global-search button{border:0;border-radius:11px;background:var(--blue);color:white;padding:0 17px;font-weight:700;white-space:nowrap}.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0 12px;flex-wrap:wrap}
 nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
 .navbtn,.secondary{border:1px solid var(--line);background:white;color:var(--ink);padding:11px 16px;border-radius:14px}
 .navbtn.active,.primary{background:var(--blue);color:white;border-color:var(--blue)}
@@ -45,12 +45,13 @@ input,select{border:1px solid var(--line);border-radius:12px;padding:13px;backgr
 .upload{border:2px dashed #9fc7d8;border-radius:15px;padding:22px;text-align:center;background:#f8fcfe}
 .hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;margin-top:24px;background:#083b5c;color:#d7e4ec;border-radius:18px} .footerlinks{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:14px}.footerlinks button{border:0;border-top:1px solid #ffffff12;background:transparent;color:#d7e4ec;padding:13px 10px;width:min(100%,420px);font:inherit;font-size:14px}.footerlinks button:hover{color:white;text-decoration:underline}.info-overlay{position:fixed;inset:0;background:#071c2ddd;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}.info-panel{background:white;color:var(--ink);width:min(100%,620px);max-height:85vh;overflow:auto;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0005}.info-panel h2{color:#104967}.info-panel .close-info{float:right;border:0;border-radius:10px;padding:8px 12px;background:#e8f5fa;color:#104967;font-weight:700}
 @media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.results{grid-template-columns:1fr}.shell{padding:12px}.hero{padding:18px}}
-@media(max-width:440px){.grid{grid-template-columns:1fr}.searchrow{flex-direction:column}.brand{font-size:24px}}
+@media(max-width:440px){.grid{grid-template-columns:1fr}.searchrow{flex-direction:column}.brand{font-size:24px}.global-search{padding:7px}.global-search button{padding:0 12px;font-size:14px}.global-search input{font-size:14px}}
 </style>
 </head>
 <body>
 <div class="shell">
 <header><div><div class="brand">✚ MediWorld</div><div class="tagline" id="tagline">Know Your Medicine. Understand Your Health.</div></div><div class="cross">🌍</div></header>
+<div class="global-search" role="search"><input id="globalQuery" type="search" placeholder="Search medicine name or generic…" aria-label="Search medicine"><button type="button" id="globalSearchBtn" aria-label="Search">⌕ Search</button></div>
 <div class="topline"><div><b id="explorer">Bangladesh Medicine Explorer</b><div class="small">Educational medicine information prototype</div></div>
 <select id="language" style="max-width:170px" aria-label="Display language"><option>English</option><option>বাংলা</option></select>
 <div class="small" id="coverage">Bangladesh-only catalogue. DGDA-registered medicine records are being added. Foreign medicine databases are not used.</div></div>
@@ -204,6 +205,9 @@ function renderSaved(){
 }
 function page(p){setNav(p);if(p==='home')renderHome();if(p==='search')renderSearch();if(p==='photo')renderPhoto();if(p==='saved')renderSaved();}
 document.querySelectorAll('.navbtn').forEach(b=>b.onclick=()=>page(b.dataset.page));
+document.getElementById('globalSearchBtn').onclick=()=>{const q=document.getElementById('globalQuery').value.trim();if(q){setNav('search');renderSearch(q);}};
+document.getElementById('globalQuery').onkeydown=e=>{if(e.key==='Enter')document.getElementById('globalSearchBtn').click();};
+
 document.getElementById('language').onchange=e=>{
  const bn=e.target.value==='বাংলা';
  document.documentElement.lang=bn?'bn':'en';
