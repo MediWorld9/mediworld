@@ -46,15 +46,63 @@ input,select{border:1px solid var(--line);border-radius:12px;padding:13px;backgr
 .hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:13px;padding:24px;margin-top:24px;background:#083b5c;color:#d7e4ec;border-radius:18px} .footerlinks{display:flex;flex-direction:column;align-items:center;gap:0;margin-top:14px}.footerlinks button{border:0;border-top:1px solid #ffffff12;background:transparent;color:#d7e4ec;padding:13px 10px;width:min(100%,420px);font:inherit;font-size:14px}.footerlinks button:hover{color:white;text-decoration:underline}.info-overlay{position:fixed;inset:0;background:#071c2ddd;z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}.info-panel{background:white;color:var(--ink);width:min(100%,620px);max-height:85vh;overflow:auto;border-radius:18px;padding:22px;box-shadow:0 20px 70px #0005}.info-panel h2{color:#104967}.info-panel .close-info{float:right;border:0;border-radius:10px;padding:8px 12px;background:#e8f5fa;color:#104967;font-weight:700}
 @media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.results{grid-template-columns:1fr}.shell{padding:10px 12px 90px}.hero{padding:20px 16px;min-height:195px}.hero h1{max-width:70%;font-size:25px}.hero p{max-width:70%}.category{padding:10px 6px;flex-direction:column;text-align:center;gap:4px;font-size:12px}.bottom-nav{position:fixed;display:flex;bottom:0;left:0;right:0;z-index:30;justify-content:space-around;align-items:center;background:#fffffffa;border:1px solid #d9e9f5;border-radius:18px 18px 0 0;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 22px #092d461a}.bottom-link{border:0;background:transparent;color:#123d61;display:flex;flex-direction:column;align-items:center;gap:0;font-size:25px;min-width:52px}.bottom-link small{font-size:11px}.bottom-link.active{color:#087fb8;font-weight:800}.footerlinks{display:grid;grid-template-columns:repeat(2,1fr)}header{padding:12px 4px}.tagline{font-size:11px}}
 @media(max-width:440px){.searchrow{flex-direction:column}.brand{font-size:25px}.global-search{padding:4px 5px 4px 11px}.global-search button{padding:0;font-size:23px;width:48px;height:44px}.global-search input{font-size:14px}.header-language{max-width:95px;font-size:11px}.topline #coverage{font-size:11px}}
+ 
+/* Reference-matched MediWorld mobile home */
+.shell{max-width:1100px;padding:12px}
+header{padding:10px 4px 14px;background:#edf5ff;align-items:center}
+.brand{font-size:clamp(27px,6vw,42px);line-height:1.05;letter-spacing:-1.5px}
+.brand:before{content:"✚";display:inline-flex;align-items:center;justify-content:center;color:#0798ad;background:#d8f2f5;border-radius:12px;width:45px;height:45px;margin-right:10px;font-size:35px;vertical-align:middle}
+.tagline{font-style:italic;font-size:clamp(10px,2.5vw,15px);padding-left:56px}
+.header-language{max-width:125px!important;background:#dcecff!important;color:#103f66;font-weight:650}
+.global-search{margin:8px 0 14px;border:1.5px solid #70b8d4;padding:4px 5px 4px 14px;min-height:62px}
+.global-search .search-icon{font-size:27px}
+.global-search input{font-size:clamp(14px,3.5vw,20px)}
+.global-search button{width:58px;height:56px;font-size:29px}
+.topline{display:none}
+nav{margin:12px 0 20px;gap:8px}
+.navbtn{min-height:96px;border-radius:20px;font-size:clamp(11px,3vw,16px);background:#f0f7ff}
+.navbtn span{font-size:31px}
+.hero{margin:18px 0 25px;min-height:300px;border-radius:23px;padding:28px 24px;background:linear-gradient(120deg,#052f4b 0%,#075b79 52%,#04a6b5 100%)}
+.hero:after{display:none}
+.hero-copy{position:relative;z-index:2}
+.hero h1{font-size:clamp(27px,6vw,44px);line-height:1.1;max-width:58%;margin-bottom:12px}
+.hero h1 em{font-style:normal;color:#31d7e5}
+.hero p{font-size:clamp(14px,3.3vw,20px);line-height:1.25}
+.hero-cta{margin-top:15px;border:2px solid #8cecf0;border-radius:28px;padding:10px 22px;color:white;background:transparent;font-weight:700}
+.hero-art{position:absolute;right:1%;bottom:18px;width:47%;height:78%;display:flex;align-items:flex-end;justify-content:center;gap:7px;background:radial-gradient(ellipse at bottom,#9be5ed77,transparent 68%)}
+.bottle{height:76%;width:24%;border-radius:13px 13px 8px 8px;background:linear-gradient(90deg,#6e3610,#c47a24,#754018);border:5px solid #f3d8a8;box-shadow:0 12px 15px #001a3b66;color:transparent;position:relative}
+.bottle:before{content:"";position:absolute;top:-17px;left:20%;width:60%;height:19px;background:#e5e8e8;border-radius:5px}
+.blister{height:68%;width:50%;background:linear-gradient(135deg,#e7f4ffdd,#8ba8b8);border:4px solid #dbeaf3;border-radius:14px;box-shadow:0 10px 15px #001a3b55;color:#fff;font-size:clamp(12px,3vw,22px);line-height:1.8;text-align:center;padding-top:8px;transform:rotate(-8deg)}
+.capsules{position:absolute;bottom:0;left:10%;font-size:clamp(32px,8vw,56px);filter:drop-shadow(0 7px 5px #00233c66)}
+.category-section{margin-top:22px}
+.section-heading{display:flex;align-items:center;justify-content:space-between;margin:0 5px 12px}
+.section-heading h2{font-size:clamp(19px,4.5vw,28px);margin:0;color:#0b3457}
+.view-all{border:0;background:transparent;color:#087fb8;font-weight:750;font-size:15px}
+.category-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.category{min-height:130px;padding:10px 5px;display:flex;flex-direction:column;justify-content:center;gap:3px;text-align:center;border:0;border-radius:19px;background:#dceeff;font-size:clamp(12px,3.1vw,17px)}
+.category:nth-child(2){background:#fff0d9}.category:nth-child(3){background:#dce9ff}.category:nth-child(4){background:#dceeff}.category:nth-child(5){background:#ffe2e8}.category:nth-child(6){background:#fff1d7}
+.category .emoji{font-size:clamp(28px,7vw,47px)}
+.health-strip{display:flex;align-items:center;gap:14px;margin:20px 0;background:#d1f5f4;border-radius:22px;padding:16px;color:#103d5c;overflow:hidden}
+.shield{font-size:38px;color:#fff;background:#079da5;border-radius:12px;padding:6px 12px}
+.health-strip b{font-size:clamp(14px,3.5vw,21px)}.health-strip p{font-size:clamp(11px,2.7vw,15px);margin:2px 0 0}.pulse{margin-left:auto;color:#75d6dc;font-size:34px}
+footer{display:grid;grid-template-columns:1.1fr 1fr .8fr;align-items:center;gap:14px;text-align:left;border-radius:24px 24px 0 0;padding:24px 18px 70px;background:#032e4b;color:white}
+.footer-brand{display:flex;align-items:center;gap:10px}.footer-brand strong{font-size:clamp(19px,4vw,30px)}.footer-brand p{font-size:13px;line-height:1.35}
+.brand-mark{font-size:46px;color:white;position:relative}.brand-mark i{position:absolute;width:18px;height:34px;background:#65b94c;border-radius:100% 0 100% 0;left:27px;top:25px;transform:rotate(25deg)}
+.footerlinks{border-left:2px solid #b9e5f4;border-right:2px solid #b9e5f4;padding:0 12px;display:flex;flex-direction:column;align-items:flex-start;margin:0}
+.footerlinks button{width:100%;padding:5px 0;border:0;text-align:left;color:#f2f8ff;font-size:clamp(10px,2.5vw,15px)}
+.footer-note{text-align:center;font-size:30px}.footer-note p{font-size:12px;line-height:1.35}.copyright{grid-column:1/-1;border-top:1px solid #ffffff33;padding-top:12px;font-size:11px}
+.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:30;justify-content:space-around;align-items:center;background:#fffffffa;border:1px solid #d9e9f5;border-radius:18px 18px 0 0;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 22px #092d461a}
+.bottom-link{border:0;background:transparent;color:#123d61;display:flex;flex-direction:column;align-items:center;gap:0;font-size:27px;min-width:52px}.bottom-link small{font-size:11px}.bottom-link.active{color:#087fb8;font-weight:800}
+@media(max-width:600px){.shell{padding:8px 12px 90px}.hero{min-height:230px;padding:22px 17px}.hero h1{max-width:60%;font-size:clamp(25px,6.5vw,34px)}.hero p{max-width:60%}.hero-art{width:48%;height:72%}.footer-note{display:none}footer{grid-template-columns:1fr 1.1fr;padding:20px 12px 72px;gap:8px}.footerlinks{border-right:0}.copyright{font-size:10px}.navbtn{min-height:88px}.header-language{max-width:105px!important;font-size:11px;padding:7px}}
+@media(min-width:760px){.category-grid{grid-template-columns:repeat(6,minmax(0,1fr))}.hero{min-height:320px}}
+
 </style>
 </head>
 <body>
 <div class="shell">
 <header><div><div class="brand">✚ MediWorld</div><div class="tagline" id="tagline">Know Your Medicine. Understand Your Health.</div></div><select id="language" class="header-language" aria-label="Display language"><option>English</option><option>বাংলা</option></select></header>
 <div class="global-search" role="search"><span class="search-icon">⌕</span><input id="globalQuery" type="search" placeholder="Search medicine name or upload photo…" aria-label="Search medicine"><button type="button" id="globalSearchBtn" aria-label="Search">⌕</button></div>
-<div class="topline"><div><b id="explorer">Bangladesh Medicine Explorer</b><div class="small">Educational medicine information prototype</div></div>
- 
-<div class="small" id="coverage">Bangladesh-only catalogue. DGDA-registered medicine records are being added. Foreign medicine databases are not used.</div></div>
+<div class="topline"><div><b id="explorer">Bangladesh Medicine Explorer</b><div class="small">Educational medicine information prototype</div></div><div class="small" id="coverage">Bangladesh medicine catalogue.</div></div>
 <nav aria-label="Quick access"><button class="navbtn active" data-page="home"><span>⌂</span>Home</button><button class="navbtn" data-page="search"><span>💊</span>Medicine Search</button><button class="navbtn" data-page="photo"><span>▣</span>Photo Lookup</button><button class="navbtn" data-page="saved"><span>▮</span>Saved Medicines</button></nav>
 <main id="app">
 <section class="hero"><h1>Find trusted medicine information</h1><p>Search by medicine name or active ingredient.</p><div class="searchrow"><input id="homeQuery" placeholder="Enter medicine name…"><button class="primary" id="homeSearch">Search</button></div></section>
@@ -62,7 +110,7 @@ input,select{border:1px solid var(--line);border-radius:12px;padding:13px;backgr
 <section class="section card"><h2>Popular example medicines</h2><div class="results" id="popular"></div></section>
 <div class="warning">Medical safety: This prototype is for education only. It is not a diagnosis, prescription or personal dosing tool. Always check the official leaflet and ask a qualified healthcare professional before taking or changing medicine.</div>
 </main>
-<footer><div>✚ MediWorld</div><p>Better Information. Healthier Life.</p><div>© MediWorld<div class="footerlinks" aria-label="Footer information"><button type="button" data-info="about">About Us</button><button type="button" data-info="privacy">Privacy Policy</button><button type="button" data-info="disclaimer">Disclaimer</button><button type="button" data-info="terms">Terms of Use</button><button type="button" data-info="mobile">Mobile App</button></div></footer>
+<footer><div class="footer-brand"><div class="brand-mark">✚<i></i></div><div><strong>MediWorld</strong><p>Better Information.<br>Healthier Life.</p></div></div><div class="footerlinks" aria-label="Footer information"><button type="button" data-info="about">About Us</button><button type="button" data-info="privacy">Privacy Policy</button><button type="button" data-info="disclaimer">Disclaimer</button><button type="button" data-info="terms">Terms of Use</button><button type="button" data-info="mobile">Mobile App</button></div><div class="footer-note">♡<p>Healthy Bangladesh<br>Healthier World</p></div><div class="copyright">© 2026 MediWorld. All rights reserved.</div></footer>
 <div class="bottom-nav" aria-label="Bottom navigation"><button class="bottom-link active" data-page="home">⌂<small>Home</small></button><button class="bottom-link" data-page="search">⌕<small>Search</small></button><button class="bottom-link" data-page="photo">▣<small>Photo</small></button><button class="bottom-link" data-page="saved">▮<small>Saved</small></button><button class="bottom-link" data-info="more">•••<small>More</small></button></div>
 <div id="infoOverlay" class="info-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="infoTitle"><section class="info-panel"><button class="close-info" id="closeInfo" type="button">Close ✕</button><h2 id="infoTitle">MediWorld</h2><div id="infoBody"></div></section></div>
 </div>
@@ -98,9 +146,9 @@ function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function setNav(page){document.querySelectorAll('.navbtn,.bottom-link').forEach(b=>b.classList.toggle('active',b.dataset.page===page));}
 function sampleCard(d){return `<button class="drug" data-sample="${esc(d.name)}"><div class="small">Original product photo: not yet verified</div><b>${esc(d.name)}</b><div class="small">${esc(d.generic)}</div><span class="pill">${esc(d.category)}</span></button>`;}
 function renderHome(){
- app.innerHTML=`<section class="hero"><h1>Find trusted medicine information</h1><p>Search by medicine name or active ingredient.</p><div class="searchrow"><input id="homeQuery" placeholder="Enter medicine name…" aria-label="Search medicine"><button class="primary" id="homeSearch">Search</button></div></section><section class="section"><h2>Explore categories</h2><div class="grid">${categories.map(([n,e])=>`<button class="card category" data-category="${esc(n)}"><span class="emoji">${e}</span>${esc(n)}</button>`).join('')}</div></section><section class="section card"><h2>Popular example medicines</h2><div class="results">${samples.slice(0,4).map(sampleCard).join('')}</div></section><div class="warning">Medical safety: This prototype is for education only. It is not a diagnosis, prescription or personal dosing tool. Confirm medicine information with a qualified pharmacist or doctor.</div>`;
- document.getElementById('homeSearch').onclick=()=>renderSearch(document.getElementById('homeQuery').value);
- document.getElementById('homeQuery').onkeydown=e=>{if(e.key==='Enter')renderSearch(e.target.value)};
+ app.innerHTML=`<section class="hero"><div class="hero-copy"><h1>Your Health<br><em>Our Priority</em></h1><p>Trusted Medicine Information<br>at Your Fingertips</p><button class="hero-cta" id="exploreMore">Explore More →</button></div><div class="hero-art" aria-hidden="true"><span class="bottle">▥</span><span class="blister">● ● ●<br>● ● ●<br>● ● ●</span><span class="capsules">💊</span></div></section><section class="section category-section"><div class="section-heading"><h2>▦ &nbsp;Popular Categories</h2><button class="view-all" id="viewAll">View All →</button></div><div class="grid category-grid">${[['Pain Relief','💊'],['Allergy','🌼'],['Antibiotics','🛡️'],['Diabetes','🩸'],['Heart Health','❤️'],['Vitamins','🍃']].map(([n,e])=>`<button class="card category" data-category="${esc(n)}"><span class="emoji">${e}</span><span>${esc(n)}</span></button>`).join('')}</div></section><section class="health-strip"><span class="shield">✓</span><div><b>Stay Informed, Stay Healthy</b><p>Always check official leaflet and consult a doctor.</p></div><span class="pulse">⌁⌁⌁</span></section><section class="section card popular-section"><h2>Popular example medicines</h2><div class="results">${samples.slice(0,4).map(sampleCard).join('')}</div></section><div class="warning">Medical safety: This prototype is for education only. It is not a diagnosis, prescription or personal dosing tool. Confirm medicine information with a qualified pharmacist or doctor.</div>`;
+ document.getElementById('exploreMore').onclick=()=>{document.getElementById('globalQuery').focus();window.scrollTo({top:0,behavior:'smooth'});};
+ document.getElementById('viewAll').onclick=()=>{document.querySelectorAll('[data-category]').forEach(b=>b.classList.remove('hidden'));};
  bindSampleCards();
  document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>renderSearch(b.dataset.category));
 }
