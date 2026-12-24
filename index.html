@@ -140,10 +140,21 @@ async function runSearch(q){
  await localDatabaseReady;
  if(!document.getElementById('status'))return;
  const selectedType=document.getElementById('medicineType')?.value||'';
- const needle=term.toLocaleLowerCase();
- const local=localRecords.filter(r=>{
-  const values=[r.brand_name,r.generic_name,r.strength,r.country,r.medicine_type,r.dosage_form,r.manufacturer,r.dar_number,r.category,...(Array.isArray(r.alternate_names)?r.alternate_names:[])].filter(Boolean).join(' ').toLocaleLowerCase();
-  return (!selectedType||String(r.medicine_type||'').toLowerCase()===selectedType)&&values.includes(needle);
+ const needle=term.toLocaleLowerCase().replace(/\\s+/g,' ').trim();
+ const searchableFields=r=>[r.brand_name,r.generic_name,r.strength,r.dosage_form,r.manufacturer,...(Array.isArray(r.alternate_names)?r.alternate_names:[])].filter(Boolean);
+ const matchesTerm=r=>searchableFields(r).some(value=>{
+  const field=String(value).toLocaleLowerCase().replace(/\\s+/g,' ').trim();
+  if(field===needle||field.startsWith(needle))return true;
+  if(needle.includes(' ')&&field.includes(needle))return true;
+  return field.split(/[^\\p{L}\\p{N}]+/u).some(token=>token.startsWith(needle));
+ });
+ const local=localRecords.filter(r=>
+  (!selectedType||String(r.medicine_type||'').toLowerCase()===selectedType)&&matchesTerm(r)
+ ).sort((a,b)=>{
+  const rank=r=>[r.brand_name,r.generic_name].some(v=>String(v||'').toLocaleLowerCase()===needle)?0:
+   String(r.brand_name||'').toLocaleLowerCase().startsWith(needle)?1:
+   String(r.generic_name||'').toLocaleLowerCase().startsWith(needle)?2:3;
+  return rank(a)-rank(b);
  });
  out.innerHTML=local.map((r,i)=>'<button class="drug" data-local="'+i+'"><div class="small">বাংলাদেশের ওষুধ</div><b>'+esc(r.brand_name||r.generic_name)+'</b><div class="small">'+esc(r.generic_name||'')+'</div><div class="small">'+esc(r.strength||'')+' '+esc(r.dosage_form||'')+'</div><div class="small">'+esc(r.manufacturer||'কোম্পানির তথ্য নেই')+'</div><span class="pill">'+esc(r.medicine_type||'Bangladesh')+'</span></button>').join('')||'<p class="muted">এই নামের বাংলাদেশি ওষুধের রেকর্ড এখনো ডেটাবেজে নেই।</p>';
  document.querySelectorAll('[data-local]').forEach(b=>b.onclick=()=>showLocal(local[Number(b.dataset.local)]));
