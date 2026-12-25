@@ -47,6 +47,13 @@ input,select{border:1px solid var(--line);border-radius:12px;padding:13px;backgr
 @media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.results{grid-template-columns:1fr}.shell{padding:10px 12px 90px}.hero{padding:20px 16px;min-height:195px}.hero h1{max-width:70%;font-size:25px}.hero p{max-width:70%}.category{padding:10px 6px;flex-direction:column;text-align:center;gap:4px;font-size:12px}.bottom-nav{position:fixed;display:flex;bottom:0;left:0;right:0;z-index:30;justify-content:space-around;align-items:center;background:#fffffffa;border:1px solid #d9e9f5;border-radius:18px 18px 0 0;padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 22px #092d461a}.bottom-link{border:0;background:transparent;color:#123d61;display:flex;flex-direction:column;align-items:center;gap:0;font-size:25px;min-width:52px}.bottom-link svg{width:28px;height:28px;fill:currentColor;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.bottom-link small{font-size:11px}.bottom-link.active{color:#087fb8;font-weight:800}.footerlinks{display:grid;grid-template-columns:repeat(2,1fr)}header{padding:12px 4px}.tagline{font-size:11px}}
 @media(max-width:440px){.searchrow{flex-direction:column}.brand{font-size:25px}.global-search{padding:4px 5px 4px 11px}.global-search button{padding:0;font-size:23px;width:48px;height:44px}.global-search input{font-size:14px}.header-language{max-width:95px;font-size:11px}.topline #coverage{font-size:11px}}
 
+/* Keep the initial M in every MediWorld wordmark in the official logo teal */
+.brand::first-letter,
+footer .footer-brand-top strong::first-letter,
+.mw-banner-brand b::first-letter,
+.info-panel h2::first-letter {
+  color:#0798ad !important;
+}
 /* Match the supplied MediWorld home layout; keep medicine features unchanged */
 .shell{max-width:1100px;padding:12px}
 header{background:#edf5ff;border-radius:0;padding:10px 4px 14px;align-items:center}
