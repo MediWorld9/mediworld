@@ -109,6 +109,12 @@ footer .footer-brand-copy{display:flex!important;flex-direction:column!important
 footer .brand-mark i{left:27px!important;top:25px!important;width:15px!important;height:23px!important}
 @media(max-width:760px){footer{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:start!important}footer .footer-brand{grid-column:1!important}footer .footerlinks{grid-column:2!important}footer .footer-note{display:none!important}}
 
+
+/* Explicit footer tagline then social icons, stacked vertically */
+footer .footer-brand-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:8px!important}
+footer .footer-brand-copy p{order:1!important;display:block!important;margin:0!important}
+footer .footer-brand-copy .social-links{order:2!important;display:flex!important;position:static!important;margin:0!important;padding:0!important;align-self:flex-start!important}
+
 </style>
 </head>
 <body>
