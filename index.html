@@ -333,7 +333,7 @@ function applyLanguage(){
  const bn=document.getElementById('language').value==='বাংলা';
  document.documentElement.lang=bn?'bn':'en';
  document.getElementById('tagline').textContent=bn?'আপনার ওষুধ জানুন। স্বাস্থ্য বুঝুন।':'Know Your Medicine. Understand Your Health.';
- document.getElementById('explorer').textContent=bn?'বাংলাদেশের ওষুধ এক্সপ্লোরার':'Bangladesh Medicine Explorer';
+ const explorer=document.getElementById('explorer');if(explorer)explorer.textContent=bn?'বাংলাদেশের ওষুধ এক্সপ্লোরার':'Bangladesh Medicine Explorer';
  const explorerSub=document.getElementById('explorerSub');if(explorerSub)explorerSub.textContent=bn?'ওষুধ সম্পর্কে নির্ভরযোগ্য তথ্য জানুন':'Your trusted guide to medicine information';
  const footerTagline=document.querySelector('footer .footer-brand-copy p');
  if(footerTagline)footerTagline.innerHTML=bn?'উন্নত তথ্য।<br>সুস্থতর জীবন।':'Better Information.<br>Healthier Life.';
@@ -357,7 +357,7 @@ function applyLanguage(){
  if(overlay&&!overlay.classList.contains('hidden')&&window.currentInfoKey)openInfo(window.currentInfoKey);
 }
 document.getElementById('language').onchange=applyLanguage;
-const languageObserver=new MutationObserver(()=>{if(document.getElementById('language').value==='বাংলা')applyLanguage();});
+const languageObserver=new MutationObserver(()=>{if(document.getElementById('language')?.value==='বাংলা')applyLanguage();});
 languageObserver.observe(document.getElementById('app'),{childList:true,subtree:true});
 
 document.getElementById('homeSearch').onclick=()=>renderSearch(document.getElementById('homeQuery').value);
