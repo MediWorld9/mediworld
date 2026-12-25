@@ -182,6 +182,7 @@ function renderHome(){
  document.getElementById('viewAll').onclick=()=>{renderSearch('');};
  bindSampleCards();
  document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>renderSearch(b.dataset.category));
+ if(typeof applyLanguage==='function')applyLanguage();
 }
 function sampleSearch(q){
  const t=q.toLowerCase().trim();
@@ -222,6 +223,7 @@ function renderSearch(q=''){
  document.getElementById('searchBtn').onclick=()=>runSearch(input.value);
  document.getElementById('medicineType').onchange=()=>runSearch(input.value);
  input.onkeydown=e=>{if(e.key==='Enter')runSearch(e.target.value);};
+ if(typeof applyLanguage==='function')applyLanguage();
  if(q)runSearch(q);
 }
 function normalizeRecord(r){
