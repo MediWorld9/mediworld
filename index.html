@@ -145,16 +145,18 @@ let localRecords=[];
 let lastTerm='';
 
 const infoPages={
- about:{title:'About Us',body:'<p>MediWorld is a medicine-information project designed to help people explore medicine names and learn where to verify product information.</p><p>Our catalogue is a work in progress. It is not a government medicine registry and does not replace advice from a qualified pharmacist or doctor.</p>'},
- privacy:{title:'Privacy Policy',body:'<p>This prototype stores saved medicine names in your browser using local storage. The photo lookup feature currently previews the selected image in your browser and does not identify the medicine.</p><p>Do not enter private medical details or upload sensitive documents. This prototype has not been independently audited as a production privacy service.</p>'},
- disclaimer:{title:'Disclaimer',body:'<p>MediWorld is for general educational information only. It does not provide diagnosis, treatment, prescriptions or personal dosage instructions.</p><p>Medicine details may be incomplete, unavailable or not verified for the exact brand, strength or manufacturer. Always read the official package leaflet and consult a qualified healthcare professional.</p><p>In an emergency, seek urgent medical care.</p>'},
- terms:{title:'Terms of Use',body:'<p>Use MediWorld responsibly and only as an educational reference. Do not rely on this prototype to start, stop, combine or change medicines.</p><p>You are responsible for checking information with official product documents and qualified healthcare professionals. Content and features may change or be unavailable without notice.</p>'},
- mobile:{title:'MediWorld Mobile App',body:'<p>The Android and iPhone apps are not available yet. MediWorld is currently provided as a website. Please use this website while mobile-app development is in progress.</p>'}
+ about:{title:'About Us',titleBn:'আমাদের সম্পর্কে',body:'<p>MediWorld is a medicine-information project designed to help people explore medicine names and learn where to verify product information.</p><p>Our catalogue is a work in progress. It is not a government medicine registry and does not replace advice from a qualified pharmacist or doctor.</p>',bodyBn:'<p>MediWorld একটি ওষুধ-তথ্যভিত্তিক প্ল্যাটফর্ম। এখানে ওষুধের নাম খুঁজে পাওয়া এবং নির্ভরযোগ্য উৎস থেকে তথ্য যাচাই করতে সাহায্য করা হয়।</p><p>আমাদের তালিকা এখনো উন্নয়নাধীন। এটি সরকারি ওষুধ নিবন্ধন তালিকা নয় এবং চিকিৎসক বা ফার্মাসিস্টের পরামর্শের বিকল্পও নয়।</p>'},
+ privacy:{title:'Privacy Policy',titleBn:'গোপনীয়তা নীতি',body:'<p>This prototype stores saved medicine names in your browser using local storage. The photo lookup feature currently previews the selected image in your browser and does not identify the medicine.</p><p>Do not enter private medical details or upload sensitive documents. This prototype has not been independently audited as a production privacy service.</p>',bodyBn:'<p>এই সংস্করণে সংরক্ষিত ওষুধের নাম আপনার ব্রাউজারের Local Storage-এ রাখা হয়। ছবি দিয়ে খোঁজার সুবিধাটি আপাতত শুধু নির্বাচিত ছবির প্রিভিউ দেখায়; ওষুধ শনাক্ত করে না।</p><p>ব্যক্তিগত চিকিৎসা-তথ্য বা সংবেদনশীল নথি দেবেন না। এই প্রোটোটাইপটি পূর্ণাঙ্গ সেবা হিসেবে স্বাধীনভাবে নিরাপত্তা-পরীক্ষা করা হয়নি।</p>'},
+ disclaimer:{title:'Disclaimer',titleBn:'দায়মুক্তি ও সতর্কতা',body:'<p>MediWorld is for general educational information only. It does not provide diagnosis, treatment, prescriptions or personal dosage instructions.</p><p>Medicine details may be incomplete, unavailable or not verified for the exact brand, strength or manufacturer. Always read the official package leaflet and consult a qualified healthcare professional.</p><p>In an emergency, seek urgent medical care.</p>',bodyBn:'<p>MediWorld শুধুমাত্র সাধারণ শিক্ষামূলক তথ্যের জন্য। এটি রোগ নির্ণয়, চিকিৎসা, প্রেসক্রিপশন বা ব্যক্তিগত ডোজের নির্দেশনা দেয় না।</p><p>ওষুধের তথ্য অসম্পূর্ণ হতে পারে অথবা নির্দিষ্ট ব্র্যান্ড, শক্তি ও প্রস্তুতকারকের জন্য যাচাই করা নাও থাকতে পারে। প্যাকেটের নির্দেশিকা পড়ুন এবং চিকিৎসক বা ফার্মাসিস্টের পরামর্শ নিন।</p><p>জরুরি অবস্থায় দ্রুত চিকিৎসা সহায়তা নিন।</p>'},
+ terms:{title:'Terms of Use',titleBn:'ব্যবহারের শর্তাবলি',body:'<p>By using MediWorld, you agree to use the information for learning and reference only.</p><p>Do not rely on this website to make treatment decisions, change a prescribed medicine or decide a dose. Information may change or contain errors. Verify important details with official sources and a healthcare professional.</p>',bodyBn:'<p>MediWorld ব্যবহার করলে আপনি এখানকার তথ্য শুধুমাত্র শেখা ও সাধারণ রেফারেন্সের কাজে ব্যবহার করতে সম্মত হচ্ছেন।</p><p>চিকিৎসার সিদ্ধান্ত, প্রেসক্রিপশনের ওষুধ পরিবর্তন বা ডোজ নির্ধারণে এই ওয়েবসাইটের ওপর নির্ভর করবেন না। তথ্য পরিবর্তিত হতে পারে বা ভুল থাকতে পারে। গুরুত্বপূর্ণ তথ্য সরকারি উৎস ও স্বাস্থ্য-পেশাজীবীর সঙ্গে যাচাই করুন।</p>'},
+ mobile:{title:'MediWorld Mobile App',titleBn:'MediWorld মোবাইল অ্যাপ',body:'<p>The Android and iPhone apps are not available yet. MediWorld is currently provided as a website. Please use this website while mobile-app development is in progress.</p>',bodyBn:'<p>Android ও iPhone অ্যাপ এখনো প্রকাশ করা হয়নি। MediWorld বর্তমানে ওয়েবসাইট হিসেবে ব্যবহার করা যাচ্ছে। মোবাইল অ্যাপ তৈরি না হওয়া পর্যন্ত এই ওয়েবসাইটটি ব্যবহার করুন।</p>'}
 };
 function openInfo(key){
+ window.currentInfoKey=key;
  const page=infoPages[key];if(!page)return;
- document.getElementById('infoTitle').textContent=page.title;
- document.getElementById('infoBody').innerHTML=page.body;
+ const bn=document.getElementById('language').value==='বাংলা';
+ document.getElementById('infoTitle').textContent=bn?(page.titleBn||page.title):page.title;
+ document.getElementById('infoBody').innerHTML=bn?(page.bodyBn||page.body):page.body;
  document.getElementById('infoOverlay').classList.remove('hidden');
 }
 document.querySelectorAll('[data-info]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.info==='more')openInfo('about');else openInfo(b.dataset.info);}));
@@ -283,13 +285,40 @@ document.querySelectorAll('.navbtn,.bottom-link[data-page]').forEach(b=>b.onclic
 document.getElementById('globalSearchBtn').onclick=()=>{const q=document.getElementById('globalQuery').value.trim();if(q){setNav('search');renderSearch(q);}};
 document.getElementById('globalQuery').onkeydown=e=>{if(e.key==='Enter')document.getElementById('globalSearchBtn').click();};
 
-document.getElementById('language').onchange=e=>{
- const bn=e.target.value==='বাংলা';
+const uiTranslations={
+ 'Know Your Medicine. Understand Your Health.':'আপনার ওষুধ জানুন। স্বাস্থ্য বুঝুন।',
+ 'Global Medicine Explorer':'বাংলাদেশের ওষুধ অনুসন্ধান',
+ 'Home':'হোম','Medicine Search':'ওষুধ খুঁজুন','Photo Lookup':'ছবি দিয়ে খুঁজুন','Saved Medicines':'সংরক্ষিত ওষুধ',
+ 'Bangladesh Medicine Explorer':'বাংলাদেশের ওষুধ অনুসন্ধান',
+ 'Educational medicine information prototype':'ওষুধ সম্পর্কে শিক্ষামূলক তথ্য',
+ 'Bangladesh medicine catalogue.':'বাংলাদেশি ওষুধের তথ্যভান্ডার।',
+ 'Search medicine name or upload photo…':'ওষুধের নাম লিখুন অথবা ছবি দিন…',
+ 'Search medicine':'ওষুধ খুঁজুন','Search':'খুঁজুন','Photo':'ছবি','Saved':'সংরক্ষিত',
+ 'Search Bangladesh medicines':'বাংলাদেশের ওষুধ খুঁজুন',
+ 'Medicine system / ওষুধের ধরন':'ওষুধের ধরন',
+ 'All systems / সব ধরন':'সব ধরনের ওষুধ',
+ 'Brand, generic, manufacturer…':'ব্র্যান্ড, জেনেরিক বা কোম্পানির নাম…',
+ 'Enter a medicine name to search.':'ওষুধের নাম লিখে খুঁজুন।',
+ 'Company':'কোম্পানি','What it is used for':'কী কাজে ব্যবহার হয়','Potential benefits':'সম্ভাব্য উপকারিতা',
+ 'Possible side effects / harms':'সম্ভাব্য পার্শ্বপ্রতিক্রিয়া / ক্ষতি','Warnings':'সতর্কতা',
+ 'Interactions':'অন্যান্য ওষুধের সঙ্গে প্রতিক্রিয়া','Dosage information':'সেবনের মাত্রা',
+ 'About Us':'About Us','Privacy Policy':'Privacy Policy','Disclaimer':'Disclaimer','Terms of Use':'Terms of Use','Mobile App':'Mobile App'
+};
+const originalText=new WeakMap();
+function applyLanguage(){
+ const bn=document.getElementById('language').value==='বাংলা';
  document.documentElement.lang=bn?'bn':'en';
  document.getElementById('tagline').textContent=bn?'আপনার ওষুধ জানুন। স্বাস্থ্য বুঝুন।':'Know Your Medicine. Understand Your Health.';
- document.getElementById('explorer').textContent=bn?'বিশ্বব্যাপী ওষুধ অনুসন্ধান':'Global Medicine Explorer';
- document.querySelectorAll('.navbtn').forEach((b,i)=>{const labels=bn?['হোম','ওষুধ খুঁজুন','ছবি খুঁজুন','সংরক্ষিত']:['Home','Medicine Search','Photo Lookup','Saved Medicines'];const icon=b.querySelector('span')?.outerHTML||'';b.innerHTML=icon+labels[i];});
-};
+ document.getElementById('explorer').textContent=bn?'বাংলাদেশের ওষুধ অনুসন্ধান':'Global Medicine Explorer';
+ document.querySelectorAll('.navbtn').forEach((b,i)=>{const labels=bn?['হোম','ওষুধ খুঁজুন','ছবি দিয়ে খুঁজুন','সংরক্ষিত']:['Home','Medicine Search','Photo Lookup','Saved Medicines'];const icon=b.querySelector('svg')?.outerHTML||'';b.innerHTML=icon+labels[i];});
+ document.querySelectorAll('.bottom-link small').forEach((el,i)=>el.textContent=bn?['হোম','খুঁজুন','ছবি','সংরক্ষিত'][i]:['Home','Search','Photo','Saved'][i]);
+ document.querySelectorAll('input[placeholder],input[aria-label]').forEach(el=>{if(el.id==='globalQuery'){el.placeholder=bn?'ওষুধের নাম লিখুন অথবা ছবি দিন…':'Search medicine name or upload photo…';el.setAttribute('aria-label',bn?'ওষুধ খুঁজুন':'Search medicine');}});
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let node;while(node=walker.nextNode()){const raw=node.nodeValue.trim();if(!raw)continue;const parent=node.parentElement;if(!parent||parent.closest('script,style,.brand,.footer-brand-top'))continue;const key=Object.keys(uiTranslations).find(k=>raw===k);if(key)node.nodeValue=node.nodeValue.replace(raw,bn?uiTranslations[key]:key);}
+ const overlay=document.getElementById('infoOverlay');if(overlay&&!overlay.classList.contains('hidden')){const key=window.currentInfoKey;if(key)openInfo(key);}
+}
+document.getElementById('language').onchange=applyLanguage;
+
 document.getElementById('homeSearch').onclick=()=>renderSearch(document.getElementById('homeQuery').value);
 document.getElementById('homeQuery').onkeydown=e=>{if(e.key==='Enter')renderSearch(e.target.value);};
 document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>renderSearch(b.dataset.category));
