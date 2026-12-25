@@ -158,6 +158,15 @@ function openInfo(key){
  document.getElementById('infoOverlay').classList.remove('hidden');
 }
 document.querySelectorAll('[data-info]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.info==='more')openInfo('about');else openInfo(b.dataset.info);}));
+/* Reliable delegated footer and More-button handling */
+document.addEventListener('click',function(event){
+ const trigger=event.target.closest('[data-info]');
+ if(!trigger)return;
+ event.preventDefault();
+ event.stopPropagation();
+ const key=trigger.dataset.info==='more'?'about':trigger.dataset.info;
+ openInfo(key);
+},true);
 document.getElementById('closeInfo').onclick=()=>document.getElementById('infoOverlay').classList.add('hidden');
 document.getElementById('infoOverlay').addEventListener('click',e=>{if(e.target.id==='infoOverlay')e.currentTarget.classList.add('hidden');});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('infoOverlay').classList.add('hidden');});
