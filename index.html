@@ -188,7 +188,7 @@ function renderHome(){
  app.innerHTML=`<div class="mw-banner-stage"><section class="mw-stats-banner mw-feature-animation mw-slide-one" aria-label="MediWorld medicine information highlights"><div class="mw-banner-brand"><span class="mw-brand-mark mw-plus-mark">✚<i></i></span><b>MediWorld</b><small>MEDICINE EXPLORER</small></div><div class="mw-stat-list"><div class="mw-stat stat-one"><span class="mw-stat-icon">✚</span><span><strong>21,712</strong><small>MEDICINE RECORDS</small></span></div><div class="mw-stat stat-two"><span class="mw-stat-icon">⌕</span><span><strong>Smart Search</strong><small>BRAND &amp; GENERIC</small></span></div><div class="mw-stat stat-three"><span class="mw-stat-icon">বাংলা</span><span><strong>2 Languages</strong><small>ENGLISH &amp; BANGLA</small></span></div><div class="mw-stat stat-four"><span class="mw-stat-icon">▤</span><span><strong>Medicine Guide</strong><small>INFORMATION AT A GLANCE</small></span></div></div><span class="mw-banner-orbit orbit-a"></span><span class="mw-banner-orbit orbit-b"></span></section><section class="mw-second-banner mw-slide-two" aria-label="Bangladesh Medicine Explorer"><div class="mw-second-mark">✚<i></i></div><div class="mw-second-copy"><b id="explorer">Bangladesh Medicine Explorer</b><span id="explorerSub">Your trusted guide to medicine information</span><small>MEDIWORLD • KNOW YOUR MEDICINE</small></div><div class="mw-second-orbit">✚</div></section></div><section class="section category-section"><div class="section-heading"><h2>▦ &nbsp;Popular Categories</h2><button class="view-all" id="viewAll">View All →</button></div><div class="grid category-grid">${[['Pain Relief','💊'],['Allergy','🌼'],['Antibiotics','🛡️'],['Diabetes','🩸'],['Heart Health','❤️'],['Vitamins','🍃']].map(([n,e])=>`<button class="card category" data-category="${esc(n)}"><span class="emoji">${e}</span><span>${esc(n)}</span></button>`).join('')}</div></section><section class="health-strip"><span class="shield">✓</span><div><b>Stay Informed, Stay Healthy</b><p>Always check official leaflet and consult a doctor.</p></div><span class="pulse">⌁⌁⌁</span></section><section class="section card popular-section"><h2>Popular example medicines</h2><div class="results">${samples.slice(0,4).map(sampleCard).join('')}</div></section><div class="warning">Medical safety: This prototype is for education only. It is not a diagnosis, prescription or personal dosing tool. Confirm medicine information with a qualified pharmacist or doctor.</div>`;
  document.getElementById('viewAll').onclick=()=>{renderSearch('');};
  bindSampleCards();
- document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>renderSearch(b.dataset.category));
+ document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>renderSearch('',b.dataset.category));
  if(typeof applyLanguage==='function')applyLanguage();
 }
 function sampleSearch(q){
@@ -223,26 +223,38 @@ async function showSample(name){
   document.getElementById('sampleStatus').textContent='No matching official FDA label was found. This sample does not yet have verified company, use and side-effect details in MediWorld. Try Medicine search with the active ingredient or consult a pharmacist.';
  }
 }
-function renderSearch(q=''){
+function renderSearch(q='',category=''){
  lastTerm=q;
  app.innerHTML=`<section class="card"><h2>Search Bangladesh medicines</h2><p class="muted">বাংলাদেশের ওষুধের পরিচিতি-তথ্যের তালিকায় খুঁজুন।</p><label for="medicineType" class="small">Medicine system / ওষুধের ধরন</label><select id="medicineType"><option value="">All systems / সব ধরন</option><option value="allopathic">Allopathic / এলোপ্যাথিক</option><option value="unani">Unani / ইউনানি</option><option value="ayurvedic">Ayurvedic / আয়ুর্বেদিক</option><option value="homeopathic">Homeopathic / হোমিওপ্যাথিক</option><option value="biochemic">Biochemic / বায়োকেমিক</option><option value="herbal">Herbal / হারবাল</option></select><div class="searchrow"><input id="query" placeholder="Brand, generic, manufacturer…" value="${esc(q)}"><button class="primary" id="searchBtn">Search</button></div><p class="small">Source: user-uploaded Bangladesh medicine catalogue (MedEx-style CSV). This is not the official DGDA register or a complete national list. Only Allopathic and Herbal records are currently included.</p><div id="status" class="muted section">Enter a medicine name to search.</div><div id="results" class="results"></div><div class="small section">Official Bangladesh references: <a href="https://dgda.gov.bd/" target="_blank" rel="noopener">DGDA</a> · <a href="https://fhir.dghs.gov.bd/core/0.4.6/ValueSet-dgda-registered-drugs.html" target="_blank" rel="noopener">DGHS registered-drugs terminology</a>.</div><div class="warning section">A label record is not a personal recommendation. Never use this page to choose a dose or change treatment without a pharmacist or doctor.</div></section>`;
  const input=document.getElementById('query');
- document.getElementById('searchBtn').onclick=()=>runSearch(input.value);
- document.getElementById('medicineType').onchange=()=>runSearch(input.value);
- input.onkeydown=e=>{if(e.key==='Enter')runSearch(e.target.value);};
+ document.getElementById('searchBtn').onclick=()=>runSearch(input.value,category);
+ document.getElementById('medicineType').onchange=()=>runSearch(input.value,category);
+ input.onkeydown=e=>{if(e.key==='Enter')runSearch(e.target.value,category);};
  if(typeof applyLanguage==='function')applyLanguage();
- if(q)runSearch(q);
+ if(q||category)runSearch(q,category);
 }
 function normalizeRecord(r){
  const f=r.openfda||{};
  const txt=v=>Array.isArray(v)?v.filter(Boolean).join('\\n\\n'):String(v||'');
  return {name:txt(f.brand_name)||txt(f.generic_name)||'Medicine label',generic:txt(f.generic_name)||txt(f.substance_name),manufacturer:txt(f.manufacturer_name),uses:txt(r.indications_and_usage)||txt(r.purpose),warnings:txt(r.warnings)||txt(r.warnings_and_cautions),effects:txt(r.adverse_reactions),dosage:txt(r.dosage_and_administration),interactions:txt(r.drug_interactions),updated:r.effective_time||'',id:txt(f.set_id)||txt(r.id),image_url:r.image_url||f.image_url||'',image_source_url:r.image_source_url||f.image_source_url||'',image_verified:r.image_verified===true||f.image_verified===true};
 }
-async function runSearch(q){
+function matchesPopularCategory(r,category){
+ const text=[r.brand_name,r.generic_name,r.alternate_names].flat().filter(Boolean).join(' ').toLowerCase();
+ const rules={
+ 'Pain Relief':/paracetamol|acetaminophen|ibuprofen|naproxen|diclofenac|aceclofenac|ketorolac|mefenamic|aspirin|celecoxib|etoricoxib|tramadol|ketoprofen|indomethacin|piroxicam|meloxicam|nimesulide/,
+ 'Allergy':/cetirizine|levocetirizine|loratadine|desloratadine|fexofenadine|chlorpheniramine|diphenhydramine|hydroxyzine|promethazine|montelukast|ketotifen|bilastine|rupatadine/,
+ 'Antibiotics':/amoxicillin|ampicillin|azithromycin|clarithromycin|erythromycin|cefixime|cefpodoxime|cefuroxime|cephalexin|cefadroxil|ceftriaxone|cefotaxime|ciprofloxacin|levofloxacin|moxifloxacin|ofloxacin|doxycycline|tetracycline|metronidazole|clindamycin|flucloxacillin|nitrofurantoin|sulfamethoxazole|trimethoprim|gentamicin/,
+ 'Diabetes':/metformin|gliclazide|glimepiride|glibenclamide|sitagliptin|vildagliptin|linagliptin|saxagliptin|empagliflozin|dapagliflozin|canagliflozin|pioglitazone|acarbose|insulin|liraglutide|semaglutide|repaglinide/,
+ 'Heart Health':/amlodipine|atenolol|bisoprolol|metoprolol|carvedilol|losartan|telmisartan|olmesartan|valsartan|enalapril|ramipril|lisinopril|captopril|atorvastatin|rosuvastatin|simvastatin|clopidogrel|warfarin|rivaroxaban|apixaban|furosemide|spironolactone|isosorbide|nitroglycerin|digoxin|diltiazem|verapamil/,
+ 'Vitamins':/vitamin|cholecalciferol|ergocalciferol|calcitriol|ascorbic|cyanocobalamin|methylcobalamin|thiamine|riboflavin|pyridoxine|folic acid|folate|niacin|biotin|tocopherol|retinol|zinc|calcium|ferrous|multivitamin/
+ };
+ return !!(rules[category]&&rules[category].test(text));
+}
+async function runSearch(q,category=''){
  const term=(q||'').trim();lastTerm=term;
  const status=document.getElementById('status'),out=document.getElementById('results');
- if(!term){status.textContent='Please enter a medicine name.';out.innerHTML='';return;}
- status.textContent='Loading Bangladesh medicine catalogue…';out.innerHTML='';
+ if(!term&&!category){status.textContent='Please enter a medicine name or choose a category.';out.innerHTML='';return;}
+ status.textContent=category?'Loading '+category+' medicines…':'Loading Bangladesh medicine catalogue…';out.innerHTML='';
  await localDatabaseReady;
  if(!document.getElementById('status'))return;
  const selectedType=document.getElementById('medicineType')?.value||'';
@@ -255,7 +267,7 @@ async function runSearch(q){
   return field.split(/[^\\p{L}\\p{N}]+/u).some(token=>token.startsWith(needle));
  });
  const local=localRecords.filter(r=>
-  (!selectedType||String(r.medicine_type||'').toLowerCase()===selectedType)&&matchesTerm(r)
+  (!selectedType||String(r.medicine_type||'').toLowerCase()===selectedType)&&(!term||matchesTerm(r))&&(!category||matchesPopularCategory(r,category))
  ).sort((a,b)=>{
   const rank=r=>[r.brand_name,r.generic_name].some(v=>String(v||'').toLocaleLowerCase()===needle)?0:
    String(r.brand_name||'').toLocaleLowerCase().startsWith(needle)?1:
@@ -264,7 +276,7 @@ async function runSearch(q){
  });
  out.innerHTML=local.map((r,i)=>'<button class="drug" data-local="'+i+'"><div class="small">বাংলাদেশের ওষুধ</div><b>'+esc(r.brand_name||r.generic_name)+'</b><div class="small">'+esc(r.generic_name||'')+'</div><div class="small">'+esc(r.strength||'')+' '+esc(r.dosage_form||'')+'</div><div class="small">'+esc(r.manufacturer||'কোম্পানির তথ্য নেই')+'</div><span class="pill">'+esc(r.medicine_type||'Bangladesh')+'</span></button>').join('')||'<p class="muted">এই নামের বাংলাদেশি ওষুধের রেকর্ড এখনো ডেটাবেজে নেই।</p>';
  document.querySelectorAll('[data-local]').forEach(b=>b.onclick=()=>showLocal(local[Number(b.dataset.local)]));
- status.textContent=local.length?'বাংলাদেশের '+local.length+'টি রেকর্ড পাওয়া গেছে। বিস্তারিত দেখতে ওষুধে চাপ দিন।':'বাংলাদেশি ডেটাবেজে মেলেনি। অন্য বানান বা জেনেরিক নাম দিয়ে খুঁজুন।';
+ status.textContent=local.length?(category?category+' বিভাগে '+local.length+'টি সম্ভাব্য ওষুধ পাওয়া গেছে। বিস্তারিত দেখতে ওষুধে চাপ দিন।':'বাংলাদেশের '+local.length+'টি রেকর্ড পাওয়া গেছে। বিস্তারিত দেখতে ওষুধে চাপ দিন।'):(category?category+' বিভাগের জন্য এই ডেটাবেজে মেলানো ওষুধ পাওয়া যায়নি।':'বাংলাদেশি ডেটাবেজে মেলেনি। অন্য বানান বা জেনেরিক নাম দিয়ে খুঁজুন।');
 }
 function showLocal(r){
  const fields=[['Company',r.manufacturer],['What it is used for',r.uses||'Not yet verified for this exact product.'],['Potential benefits',r.benefits||'Not yet verified for this exact product.'],['Possible side effects / harms',r.side_effects||'Not yet verified for this exact product.'],['Warnings',r.warnings||'Not yet verified for this exact product.'],['Interactions',r.interactions||'Not yet verified for this exact product.'],['Dosage information',r.dosage_label||'Not provided. Do not use this page to decide a dose.']];
