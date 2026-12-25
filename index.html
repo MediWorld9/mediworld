@@ -281,7 +281,7 @@ function renderSaved(){
  app.innerHTML=`<section class="card"><h2>Saved medicines</h2><div class="results">${matches.map(sampleCard).join('')||'<p class="muted">You have not saved any medicines yet.</p>'}</div></section>`;
  bindSampleCards();
 }
-function page(p){setNav(p);if(p==='home')renderHome();if(p==='search')renderSearch();if(p==='photo')renderPhoto();if(p==='saved')renderSaved();}
+function page(p){setNav(p);if(p==='home')renderHome();if(p==='search')renderSearch();if(p==='photo')renderPhoto();if(p==='saved')renderSaved();if(typeof applyLanguage==='function')applyLanguage();}
 document.querySelectorAll('.navbtn,.bottom-link[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
 document.getElementById('globalSearchBtn').onclick=()=>{const q=document.getElementById('globalQuery').value.trim();if(q){setNav('search');renderSearch(q);}};
 document.getElementById('globalQuery').onkeydown=e=>{if(e.key==='Enter')document.getElementById('globalSearchBtn').click();};
@@ -357,8 +357,8 @@ function applyLanguage(){
  if(overlay&&!overlay.classList.contains('hidden')&&window.currentInfoKey)openInfo(window.currentInfoKey);
 }
 document.getElementById('language').onchange=applyLanguage;
-const languageObserver=new MutationObserver(()=>{if(document.getElementById('language')?.value==='বাংলা')applyLanguage();});
-languageObserver.observe(document.getElementById('app'),{childList:true,subtree:true});
+// The previous whole-app MutationObserver retriggered itself because applyLanguage rewrites nav markup.
+// Language updates are now applied explicitly after page renders.
 
 document.getElementById('homeSearch').onclick=()=>renderSearch(document.getElementById('homeQuery').value);
 document.getElementById('homeQuery').onkeydown=e=>{if(e.key==='Enter')renderSearch(e.target.value);};
@@ -377,6 +377,7 @@ async function loadLocal(){
 }
 const localDatabaseReady=loadLocal();
 renderHome();
+applyLanguage();
 })();
 </script>
 </body>
