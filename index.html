@@ -286,6 +286,16 @@ document.getElementById('globalSearchBtn').onclick=()=>{const q=document.getElem
 document.getElementById('globalQuery').onkeydown=e=>{if(e.key==='Enter')document.getElementById('globalSearchBtn').click();};
 
 const uiTranslations={
+ 'Your Health':'আপনার স্বাস্থ্য','Our Priority':'আমাদের অগ্রাধিকার',
+ 'Trusted Medicine Information':'বিশ্বস্ত ওষুধের তথ্য','at Your Fingertips':'আপনার হাতের নাগালে',
+ 'Explore More →':'আরও জানুন →','Popular Categories':'জনপ্রিয় বিভাগ','View All →':'সব দেখুন →',
+ 'Pain Relief':'ব্যথা উপশম','Allergy':'অ্যালার্জি','Antibiotics':'অ্যান্টিবায়োটিক',
+ 'Diabetes':'ডায়াবেটিস','Heart Health':'হৃদ্‌যন্ত্রের স্বাস্থ্য','Vitamins':'ভিটামিন',
+ 'Stay Informed, Stay Healthy':'সচেতন থাকুন, সুস্থ থাকুন',
+ 'Always check official leaflet and consult a doctor.':'ওষুধের নির্দেশিকা পড়ুন এবং চিকিৎসকের পরামর্শ নিন।',
+ 'Popular example medicines':'জনপ্রিয় উদাহরণ ওষুধ',
+ 'Medical safety: This prototype is for education only. It is not a diagnosis, prescription or personal dosing tool. Confirm medicine information with a qualified pharmacist or doctor.':'চিকিৎসা-সংক্রান্ত সতর্কতা: এই সংস্করণটি শুধু শিক্ষামূলক। এটি রোগ নির্ণয়, প্রেসক্রিপশন বা ব্যক্তিগত ডোজ নির্ধারণের জন্য নয়। ওষুধের তথ্য যোগ্য ফার্মাসিস্ট বা চিকিৎসকের সঙ্গে যাচাই করুন।',
+ 'Original product photo: not yet verified':'মূল পণ্যের ছবি: এখনো যাচাই করা হয়নি',
  'Know Your Medicine. Understand Your Health.':'আপনার ওষুধ জানুন। স্বাস্থ্য বুঝুন।',
  'Global Medicine Explorer':'বাংলাদেশের ওষুধ অনুসন্ধান',
  'Home':'হোম','Medicine Search':'ওষুধ খুঁজুন','Photo Lookup':'ছবি দিয়ে খুঁজুন','Saved Medicines':'সংরক্ষিত ওষুধ',
@@ -295,13 +305,25 @@ const uiTranslations={
  'Search medicine name or upload photo…':'ওষুধের নাম লিখুন অথবা ছবি দিন…',
  'Search medicine':'ওষুধ খুঁজুন','Search':'খুঁজুন','Photo':'ছবি','Saved':'সংরক্ষিত',
  'Search Bangladesh medicines':'বাংলাদেশের ওষুধ খুঁজুন',
- 'Medicine system / ওষুধের ধরন':'ওষুধের ধরন',
- 'All systems / সব ধরন':'সব ধরনের ওষুধ',
+ 'Medicine system / ওষুধের ধরন':'ওষুধের ধরন','All systems / সব ধরন':'সব ধরনের ওষুধ',
+ 'Allopathic / এলোপ্যাথিক':'এলোপ্যাথিক','Unani / ইউনানি':'ইউনানি',
+ 'Ayurvedic / আয়ুর্বেদিক':'আয়ুর্বেদিক','Homeopathic / হোমিওপ্যাথিক':'হোমিওপ্যাথিক',
+ 'Biochemic / বায়োকেমিক':'বায়োকেমিক','Herbal / হারবাল':'হারবাল',
  'Brand, generic, manufacturer…':'ব্র্যান্ড, জেনেরিক বা কোম্পানির নাম…',
- 'Enter a medicine name to search.':'ওষুধের নাম লিখে খুঁজুন।',
+ 'Enter a medicine name to search.':'ওষুধের নাম লিখে খুঁজুন.',
  'Company':'কোম্পানি','What it is used for':'কী কাজে ব্যবহার হয়','Potential benefits':'সম্ভাব্য উপকারিতা',
  'Possible side effects / harms':'সম্ভাব্য পার্শ্বপ্রতিক্রিয়া / ক্ষতি','Warnings':'সতর্কতা',
  'Interactions':'অন্যান্য ওষুধের সঙ্গে প্রতিক্রিয়া','Dosage information':'সেবনের মাত্রা',
+ 'Medicine photo lookup':'ছবি দিয়ে ওষুধ খুঁজুন',
+ 'Choose a clear photo of the medicine box, label or blister pack.':'ওষুধের বাক্স, লেবেল বা ব্লিস্টার প্যাকের পরিষ্কার ছবি নির্বাচন করুন।',
+ 'Image preview only — automatic identification is not connected.':'এখানে শুধু ছবির প্রিভিউ দেখা যায়—স্বয়ংক্রিয়ভাবে ওষুধ শনাক্ত করার ব্যবস্থা নেই।',
+ 'Photo preview loaded. No medicine has been identified.':'ছবির প্রিভিউ দেখানো হয়েছে। কোনো ওষুধ শনাক্ত করা হয়নি।',
+ 'Do not take medicine based only on a photo. Confirm the active ingredient, strength and manufacturer with a pharmacist.':'শুধু ছবি দেখে ওষুধ খাবেন না। কার্যকর উপাদান, শক্তি ও প্রস্তুতকারকের তথ্য ফার্মাসিস্টের সঙ্গে যাচাই করুন।',
+ 'Saved medicines':'সংরক্ষিত ওষুধ','You have not saved any medicines yet.':'আপনি এখনো কোনো ওষুধ সংরক্ষণ করেননি।',
+ 'Back':'ফিরে যান','Back to results':'ফলাফলে ফিরে যান',
+ 'Loading Bangladesh medicine catalogue…':'বাংলাদেশি ওষুধের তালিকা লোড হচ্ছে…',
+ 'Please enter a medicine name.':'অনুগ্রহ করে ওষুধের নাম লিখুন।',
+ 'No matching official FDA label was found. This sample does not yet have verified company, use and side-effect details in MediWorld. Try Medicine search with the active ingredient or consult a pharmacist.':'মিল আছে এমন FDA লেবেল পাওয়া যায়নি। এই নমুনার কোম্পানি, ব্যবহার ও পার্শ্বপ্রতিক্রিয়ার তথ্য MediWorld-এ এখনো যাচাই করা হয়নি। কার্যকর উপাদানের নাম দিয়ে খুঁজুন অথবা ফার্মাসিস্টের পরামর্শ নিন।',
  'About Us':'About Us','Privacy Policy':'Privacy Policy','Disclaimer':'Disclaimer','Terms of Use':'Terms of Use','Mobile App':'Mobile App'
 };
 const originalText=new WeakMap();
@@ -310,14 +332,30 @@ function applyLanguage(){
  document.documentElement.lang=bn?'bn':'en';
  document.getElementById('tagline').textContent=bn?'আপনার ওষুধ জানুন। স্বাস্থ্য বুঝুন।':'Know Your Medicine. Understand Your Health.';
  document.getElementById('explorer').textContent=bn?'বাংলাদেশের ওষুধ অনুসন্ধান':'Global Medicine Explorer';
- document.querySelectorAll('.navbtn').forEach((b,i)=>{const labels=bn?['হোম','ওষুধ খুঁজুন','ছবি দিয়ে খুঁজুন','সংরক্ষিত']:['Home','Medicine Search','Photo Lookup','Saved Medicines'];const icon=b.querySelector('svg')?.outerHTML||'';b.innerHTML=icon+labels[i];});
+ const footerTagline=document.querySelector('footer .footer-brand-copy p');
+ if(footerTagline)footerTagline.innerHTML=bn?'উন্নত তথ্য।<br>সুস্থতর জীবন।':'Better Information.<br>Healthier Life.';
+ document.querySelectorAll('.navbtn').forEach((el,i)=>{const labels=bn?['হোম','ওষুধ খুঁজুন','ছবি দিয়ে খুঁজুন','সংরক্ষিত']:['Home','Medicine Search','Photo Lookup','Saved Medicines'];const icon=el.querySelector('svg')?.outerHTML||'';el.innerHTML=icon+labels[i];});
  document.querySelectorAll('.bottom-link small').forEach((el,i)=>el.textContent=bn?['হোম','খুঁজুন','ছবি','সংরক্ষিত'][i]:['Home','Search','Photo','Saved'][i]);
- document.querySelectorAll('input[placeholder],input[aria-label]').forEach(el=>{if(el.id==='globalQuery'){el.placeholder=bn?'ওষুধের নাম লিখুন অথবা ছবি দিন…':'Search medicine name or upload photo…';el.setAttribute('aria-label',bn?'ওষুধ খুঁজুন':'Search medicine');}});
+ const global=document.getElementById('globalQuery');
+ if(global){global.placeholder=bn?'ওষুধের নাম লিখুন অথবা ছবি দিন…':'Search medicine name or upload photo…';global.setAttribute('aria-label',bn?'ওষুধ খুঁজুন':'Search medicine');}
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
- let node;while(node=walker.nextNode()){const raw=node.nodeValue.trim();if(!raw)continue;const parent=node.parentElement;if(!parent||parent.closest('script,style,.brand,.footer-brand-top'))continue;const key=Object.keys(uiTranslations).find(k=>raw===k);if(key)node.nodeValue=node.nodeValue.replace(raw,bn?uiTranslations[key]:key);}
- const overlay=document.getElementById('infoOverlay');if(overlay&&!overlay.classList.contains('hidden')){const key=window.currentInfoKey;if(key)openInfo(key);}
+ let node;
+ while(node=walker.nextNode()){
+  const parent=node.parentElement;
+  if(!parent||parent.closest('script,style,.brand,.footer-brand-top,.footerlinks'))continue;
+  let original=originalText.get(node);
+  if(original===undefined){original=node.nodeValue;originalText.set(node,original);}
+  const trimmed=original.trim();
+  if(!trimmed)continue;
+  const translated=uiTranslations[trimmed];
+  if(translated!==undefined)node.nodeValue=original.replace(trimmed,bn?translated:trimmed);
+ }
+ const overlay=document.getElementById('infoOverlay');
+ if(overlay&&!overlay.classList.contains('hidden')&&window.currentInfoKey)openInfo(window.currentInfoKey);
 }
 document.getElementById('language').onchange=applyLanguage;
+const languageObserver=new MutationObserver(()=>{if(document.getElementById('language').value==='বাংলা')applyLanguage();});
+languageObserver.observe(document.getElementById('app'),{childList:true,subtree:true});
 
 document.getElementById('homeSearch').onclick=()=>renderSearch(document.getElementById('homeQuery').value);
 document.getElementById('homeQuery').onkeydown=e=>{if(e.key==='Enter')renderSearch(e.target.value);};
