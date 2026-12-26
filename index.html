@@ -287,6 +287,7 @@ function showFDA(r){
  showDetails(r.name,fields,'U.S. FDA openFDA',FDA_SOURCE,r.updated,r);
 }
 function showDetails(name,fields,source,url,date,record=null){
+ window.currentDetail={name,fields,source,url,date,record};
  const imageSearchUrl='https://www.google.com/search?tbm=isch&q='+encodeURIComponent([name,record&&record.strength,record&&record.manufacturer,'medicine pack'].filter(Boolean).join(' '));
  const imageOk=!!(record&&record.image_verified===true&&record.image_url&&record.image_source_url);
  const photo=imageOk?`<img src="${esc(record.image_url)}" alt="Verified product image for ${esc(name)}" style="width:100%;max-width:260px;max-height:220px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:white;padding:8px" referrerpolicy="no-referrer"><p class="small">Product image source: <a href="${esc(record.image_source_url)}" target="_blank" rel="noopener">verify image source</a></p>`:`<div class="upload" style="max-width:320px"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pill_1.jpg?width=480" alt="Illustrative photograph of assorted pills, not the exact medicine" style="width:100%;max-width:280px;max-height:190px;object-fit:contain;border-radius:10px;background:white" loading="lazy"><b>Illustrative medicine photo — not this product's pack</b><p class="small">This general pills photo is for visual reference only. It does not identify the medicine shown on this page.</p><p class="small">Photo: Pixabay via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Pill_1.jpg" target="_blank" rel="noopener">source</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 licence</a>.</p><p class="small"><a href="${imageSearchUrl}" target="_blank" rel="noopener">Search Google Images for this exact medicine</a></p><p class="small">Check brand, strength, dosage form and manufacturer before trusting a result.</p></div>`;
@@ -377,7 +378,7 @@ function applyLanguage(){
  const overlay=document.getElementById('infoOverlay');
  if(overlay&&!overlay.classList.contains('hidden')&&window.currentInfoKey)openInfo(window.currentInfoKey);
 }
-document.getElementById('language').onchange=applyLanguage;
+document.getElementById('language').onchange=()=>{applyLanguage();if(window.currentDetail){const d=window.currentDetail;showDetails(d.name,d.fields,d.source,d.url,d.date,d.record);}};
 // The previous whole-app MutationObserver retriggered itself because applyLanguage rewrites nav markup.
 // Language updates are now applied explicitly after page renders.
 
