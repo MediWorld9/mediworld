@@ -390,7 +390,7 @@ async function loadLocal(){
   if(!res.ok)throw new Error('Database HTTP '+res.status);
   const data=await res.json();
   localRecords=Array.isArray(data.records)?data.records:[];
-  try{const extra=await fetch('./MediWorld_Condoms.json?v=1',{cache:'no-store'});if(extra.ok){const pack=await extra.json();if(Array.isArray(pack.records))localRecords=localRecords.concat(pack.records);}}catch(extraError){console.warn('Sexual wellness catalogue unavailable:',extraError);}
+  try{const extra=await fetch('./MediWorld_Condoms.json?v=2',{cache:'no-store'});if(extra.ok){const pack=await extra.json();if(Array.isArray(pack.records))localRecords=localRecords.concat(pack.records);}}catch(extraError){console.warn('Sexual wellness catalogue unavailable:',extraError);}
   console.info('MediWorld Bangladesh catalogue loaded:',localRecords.length,'records');
  }catch(e){
   localRecords=[];
