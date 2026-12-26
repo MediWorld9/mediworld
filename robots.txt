@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mediworld9.github.io/mediworld/sitemap.xml
