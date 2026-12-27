@@ -427,7 +427,7 @@ async function showLocal(r){
    }
   }catch(error){console.warn('Public FDA label lookup unavailable:',error);}
  }
-  const fields=[['Company',r.manufacturer],['What it is used for',r.uses||missing],['Potential benefits',r.benefits||'Not separately stated in the matched official label.'],['Possible side effects / harms',r.side_effects||missing],['Warnings and contraindications',r.warnings||missing],['Interactions',r.interactions||missing],['Dosage information',r.dosage_label||'Not provided for this exact Bangladesh product. Do not use a foreign label to decide a dose.']];
+  const fields=[...(Number.isFinite(r.price_amount)?[['Price',`৳ ${r.price_amount.toFixed(2)} / ${r.price_pack||'unit'}`]]:[]),['Company',r.manufacturer],['What it is used for',r.uses||missing],['Potential benefits',r.benefits||'Not separately stated in the matched official label.'],['Possible side effects / harms',r.side_effects||missing],['Warnings and contraindications',r.warnings||missing],['Interactions',r.interactions||missing],['Dosage information',r.dosage_label||'Not provided for this exact Bangladesh product. Do not use a foreign label to decide a dose.']];
  showDetails(r.brand_name||r.generic_name,fields,source,sourceUrl,verifiedDate,r);
 }
 function showFDA(r){
@@ -633,6 +633,7 @@ async function loadLocal(){
   if(compact.length<20000)throw new Error('Incomplete catalogue: '+compact.length);
   localRecords=compact.map(r=>({
    id:r.id,brand_name:r.b||'',generic_name:r.g||'',strength:r.s||'',dosage_form:r.f||'',
+   price_amount:Number.isFinite(Number(r.price_amount))?Number(r.price_amount):null,price_currency:r.price_currency||'',price_pack:r.price_pack||'',price_type:r.price_type||'',price_source:r.price_source||'',price_source_url:r.price_source_url||'',price_verified_date:r.price_verified_date||'',
    manufacturer:r.m||'',medicine_type:r.t||'',alternate_names:r.a||[],
    uses:r.uses||'',benefits:r.benefits||'',warnings:r.warnings||'',side_effects:r.side_effects||'',
    interactions:r.interactions||'',dosage_label:r.dosage_label||'',
