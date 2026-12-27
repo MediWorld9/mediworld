@@ -652,11 +652,12 @@ async function loadLocal(){
    image_url:r.image_url||'',image_source_url:r.image_source_url||'',image_verified:r.image_verified===true
   }));
   // Restore the six previously prepared condom product cards with their package images.
-  const condomResponse=await fetch('https://raw.githubusercontent.com/MediWorld9/mediworld/main/MediWorld_Condoms.json',{cache:'no-store'});
-  if(!condomResponse.ok)throw new Error('Condom catalogue unavailable');
-  const condomPayload=await condomResponse.json();
-  const condomRecords=Array.isArray(condomPayload.records)?condomPayload.records:[];
-  condomRecords.forEach((r,i)=>localRecords.push({
+  try{
+   const condomResponse=await fetch('https://raw.githubusercontent.com/MediWorld9/mediworld/main/MediWorld_Condoms.json',{cache:'no-store'});
+   if(!condomResponse.ok)throw new Error('Condom catalogue HTTP '+condomResponse.status);
+   const condomPayload=await condomResponse.json();
+   const condomRecords=Array.isArray(condomPayload.records)?condomPayload.records:[];
+   condomRecords.forEach((r,i)=>localRecords.push({
    id:'MW-CONDON-'+(i+1),brand_name:r.brand_name||'',generic_name:r.generic_name||'Latex condom',
    strength:r.strength||'',dosage_form:r.dosage_form||'Condom',manufacturer:r.manufacturer||'',
    medicine_type:'sexual wellness',alternate_names:r.alternate_names||[],
@@ -666,7 +667,8 @@ async function loadLocal(){
    source_url:r.source_url||'',last_verified:r.last_verified||'',
    image_url:r.image_url||'',image_source_url:r.image_source_url||'',
    image_verified:r.image_verified===true
-  }));
+   }));
+  }catch(condomError){console.warn('Condom catalogue could not be loaded; medicine catalogue remains available.',condomError);}
   localRecords=dedupeMedicineRecords(localRecords);
   console.info('MediWorld catalogue ready:',localRecords.length);
   return localRecords.length;
