@@ -347,12 +347,12 @@ async function runSearch(q,category=''){
  const status=document.getElementById('status'),out=document.getElementById('results');
  if(!term&&!category){status.textContent='Please enter a medicine name or choose a category.';out.innerHTML='';return;}
  status.textContent=category?'Loading '+category+' medicines…':'Loading Bangladesh medicine catalogue…';out.innerHTML='';
+ const bn=document.getElementById('language')?.value==='বাংলা';
  await localDatabaseReady;
  if(!document.getElementById('status'))return;
  if(!localRecords.length&&databaseLoadError){status.textContent=bn?'ওষুধের ডেটাবেজ লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।':'Medicine database could not be loaded. Check your internet connection and try again.';out.innerHTML='';return;}
  const selectedType=document.getElementById('medicineType')?.value||'';
  const needle=term.toLocaleLowerCase().replace(/\s+/g,' ').trim();
- const bn=document.getElementById('language')?.value==='বাংলা';
  const searchableFields=r=>[r.brand_name,r.generic_name,r.strength,r.dosage_form,r.manufacturer,...(Array.isArray(r.alternate_names)?r.alternate_names:[])].filter(Boolean);
  const searchAliases={'নাপা':'paracetamol','napa':'paracetamol','প্যারাসিটামল':'paracetamol','paracetamol':'paracetamol','আইবুপ্রোফেন':'ibuprofen','ibuprofen':'ibuprofen','সিটিরিজিন':'cetirizine','cetirizine':'cetirizine','অ্যামোক্সিসিলিন':'amoxicillin','amoxicillin':'amoxicillin','মেটফরমিন':'metformin','metformin':'metformin','ওমিপ্রাজল':'omeprazole','omeprazole':'omeprazole'};
  const searchNeedles=[needle,...(searchAliases[needle]?[searchAliases[needle]]:[])];
@@ -435,7 +435,7 @@ async function translateDetailToBangla(text){
   return result||value;
  }catch(e){return value;}
 }
-function showDetails(name,fields,source,url,date,record=null){
+async function showDetails(name,fields,source,url,date,record=null){
  window.currentDetail={name,fields,source,url,date,record};
  if(!history.state||history.state.mwPage!=='detail'){history.pushState({mwPage:'detail',returnPage:'search',query:lastTerm,category:lastCategory},'',location.pathname+location.search+'#medicine-detail');}
  const bn=document.getElementById('language')?.value==='বাংলা';
