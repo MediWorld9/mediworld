@@ -368,7 +368,7 @@ async function runSearch(q,category=''){
   'লোরাটাডিন':'loratadine','আজিথ্রোমাইসিন':'azithromycin','সেফিক্সিম':'cefixime','ডাইক্লোফেনাক':'diclofenac'
  };
  const aliasKey=Object.keys(aliases).sort((a,b)=>b.length-a.length).find(k=>needle===normalizeSearchText(k));
- const searchNeedle=normalizeSearchText(aliasKey?aliases[aliasKey]:needle).replace(/\\s+\\d+(?:\\.\\d+)?\\s*(?:mg|mcg|g|ml)?$/i,'').trim();
+ const searchNeedle=normalizeSearchText(aliasKey?aliases[aliasKey]:needle).replace(/\s+\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml)?$/i,'').trim();
  const matchesTerm=r=>{
   if(!searchNeedle)return true;
   const brand=normalizeSearchText(r.brand_name||'');
@@ -381,7 +381,11 @@ async function runSearch(q,category=''){
   const type=normalizeSearchText(r.medicine_type||'');
   return (!selectedType||type===selectedType)&&matchesTerm(r)&&(!category||matchesPopularCategory(r,category));
  }).sort((a,b)=>{
-  const score=r=>{const fields=fieldsFor(r);return terms.some(n=>fields.includes(n))?0:terms.some(n=>fields.some(v=>v.startsWith(n)))?1:2;};
+  const score=r=>{
+   const brand=normalizeSearchText(r.brand_name||'');
+   const generic=normalizeSearchText(r.generic_name||'');
+   return brand===searchNeedle?0:brand.startsWith(searchNeedle)?1:generic===searchNeedle?2:generic.split(' ').some(token=>token.startsWith(searchNeedle))?3:4;
+  };
   return score(a)-score(b)||String(a.brand_name||'').localeCompare(String(b.brand_name||''));
  });
  out.innerHTML=local.map((r,i)=>'<button class="drug" data-local="'+i+'"><div class="small">'+(bn?'বাংলাদেশের ওষুধ':'Bangladesh medicine')+'</div><b>'+esc(r.brand_name||r.generic_name)+'</b><div class="small">'+esc(r.generic_name||'')+'</div><div class="small">'+esc(r.strength||'')+' '+esc(r.dosage_form||'')+'</div><div class="small">'+esc(r.manufacturer||(bn?'কোম্পানির তথ্য নেই':'Company not listed'))+'</div><span class="pill">'+esc(r.medicine_type||'Bangladesh')+'</span></button>').join('')||'<p class="muted">'+(bn?'এই নাম বা বিভাগে কোনো রেকর্ড পাওয়া যায়নি। অন্য বানান, ব্র্যান্ড বা জেনেরিক নাম দিয়ে চেষ্টা করুন।':'No matching medicine records found. Try another spelling, brand name or generic name.')+'</p>';
