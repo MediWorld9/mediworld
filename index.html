@@ -374,6 +374,7 @@ async function runSearch(q,category=''){
   const brand=normalizeSearchText(r.brand_name||'');
   const generic=normalizeSearchText(r.generic_name||'');
   const alternates=(Array.isArray(r.alternate_names)?r.alternate_names:[]).map(normalizeSearchText);
+  if(searchNeedle==='napa')return brand==='napa';
   if(searchNeedle.length===1)return brand.startsWith(searchNeedle)||alternates.some(x=>x.startsWith(searchNeedle));
   return brand.startsWith(searchNeedle)||generic.split(' ').some(token=>token.startsWith(searchNeedle))||alternates.some(x=>x.startsWith(searchNeedle));
  };
