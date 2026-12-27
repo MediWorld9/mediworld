@@ -576,7 +576,11 @@ function handleLanguageChange(){
  renderHome();applyLanguage();
 }
 const languageSelector=document.getElementById('language');
-if(languageSelector){languageSelector.addEventListener('change',handleLanguageChange);}
+if(languageSelector){
+ languageSelector.addEventListener('change',handleLanguageChange);
+ languageSelector.addEventListener('input',handleLanguageChange);
+ languageSelector.onchange=handleLanguageChange;
+}
 // The previous whole-app MutationObserver retriggered itself because applyLanguage rewrites nav markup.
 // Language updates are now applied explicitly after page renders.
 
@@ -601,14 +605,30 @@ function dedupeMedicineRecords(records){
  return Array.from(unique.values());
 }
 async function loadLocal(){
- const parts=Array.from({length:15},(_,i)=>'./medicine-data/part-'+String(i+1).padStart(2,'0')+'.json?v=20261227-4');
+ const parts=Array.from({length:15},(_,i)=>String(i+1).padStart(2,'0'));
  try{
-  const responses=await Promise.all(parts.map(async url=>{
-   const res=await fetch(url,{cache:'force-cache'});
-   if(!res.ok)throw new Error('Catalogue chunk HTTP '+res.status);
-   const payload=await res.json();
-   if(!Array.isArray(payload.records))throw new Error('Invalid catalogue chunk');
-   return payload.records;
+  // Try the published Pages asset first, then fetch the same exact chunk
+  // directly from the repository CDN if the Pages path is unavailable.
+  const responses=await Promise.all(parts.map(async part=>{
+   const urls=[
+    './medicine-data/part-'+part+'.json?v=20261227-5',
+    'https://cdn.jsdelivr.net/gh/MediWorld9/mediworld@main/medicine-data/part-'+part+'.json',
+    'https://raw.githubusercontent.com/MediWorld9/mediworld/main/medicine-data/part-'+part+'.json'
+   ];
+   let lastError=null;
+   for(const url of urls){
+    try{
+     const controller=new AbortController();
+     const timer=setTimeout(()=>controller.abort(),20000);
+     const res=await fetch(url,{cache:'no-store',signal:controller.signal});
+     clearTimeout(timer);
+     if(!res.ok)throw new Error('Catalogue chunk HTTP '+res.status);
+     const payload=await res.json();
+     if(!Array.isArray(payload.records))throw new Error('Invalid catalogue chunk');
+     return payload.records;
+    }catch(error){lastError=error;}
+   }
+   throw lastError||new Error('Catalogue chunk unavailable: '+part);
   }));
   const compact=responses.flat();
   if(compact.length<20000)throw new Error('Incomplete catalogue: '+compact.length);
