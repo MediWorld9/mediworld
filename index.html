@@ -359,7 +359,7 @@ async function runSearch(q,category=''){
  const aliasMap={'napa':'paracetamol','napa extra':'paracetamol caffeine','নাপা':'paracetamol','নাপা এক্সট্রা':'paracetamol caffeine','প্যারাসিটামল':'paracetamol','acetaminophen':'paracetamol','আইবুপ্রোফেন':'ibuprofen','সিটিরিজিন':'cetirizine','অ্যামোক্সিসিলিন':'amoxicillin','মেটফরমিন':'metformin','ওমিপ্রাজল':'omeprazole'};
  const alias=Object.keys(aliasMap).sort((a,b)=>b.length-a.length).find(key=>needle===normalizeSearchText(key)||needle.startsWith(normalizeSearchText(key)+' '));
  const aliasNeedle=alias?normalizeSearchText(aliasMap[alias]+' '+needle.slice(normalizeSearchText(alias).length).trim()):'';
- const needles=[needle,aliasNeedle].filter(Boolean);
+ const needles=aliasNeedle?[aliasNeedle]:[needle];
  const matchesTerm=r=>{
   const fields=[r.brand_name,r.generic_name,r.strength,r.dosage_form,r.manufacturer,r.medicine_type,...(Array.isArray(r.alternate_names)?r.alternate_names:[])];
   return fields.map(normalizeSearchText).filter(Boolean).some(field=>needles.some(n=>field===n||field.includes(n)||field.split(' ').some(token=>token.startsWith(n))));
