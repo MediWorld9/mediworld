@@ -681,6 +681,7 @@ async function loadLocal(){
    image_verified:r.image_verified===true,verification_note:r.verification_note||''
   }));
   localRecords=dedupeMedicineRecords(localRecords);
+  if(typeof renderCondomShowcase==='function')renderCondomShowcase();
   console.info('MediWorld catalogue ready:',localRecords.length);
   return localRecords.length;
  }catch(error){
