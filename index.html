@@ -553,14 +553,19 @@ function applyLanguage(){
  const overlay=document.getElementById('infoOverlay');
  if(overlay&&!overlay.classList.contains('hidden')&&window.currentInfoKey)openInfo(window.currentInfoKey);
 }
-document.getElementById('language').addEventListener('change',()=>{
+function handleLanguageChange(){
+ const selector=document.getElementById('language');
+ if(!selector)return;
+ document.documentElement.lang=selector.value==='বাংলা'?'bn':'en';
  const detail=window.currentDetail,current=history.state?.mwPage||'home';
  if(detail){showDetails(detail.name,detail.fields,detail.source,detail.url,detail.date,detail.record);return;}
- if(current==='search'){renderSearch(lastTerm,lastCategory,true);return;}
+ if(current==='search'){renderSearch(lastTerm,lastCategory,true);applyLanguage();return;}
  if(current==='photo'){renderPhoto();applyLanguage();return;}
  if(current==='saved'){renderSaved();applyLanguage();return;}
  renderHome();applyLanguage();
-});
+}
+const languageSelector=document.getElementById('language');
+if(languageSelector){languageSelector.onchange=handleLanguageChange;languageSelector.addEventListener('input',handleLanguageChange);}
 // The previous whole-app MutationObserver retriggered itself because applyLanguage rewrites nav markup.
 // Language updates are now applied explicitly after page renders.
 
@@ -585,24 +590,32 @@ function dedupeMedicineRecords(records){
  return Array.from(unique.values());
 }
 async function loadLocal(){
- const cataloguePath='./MediWorld_Bangladesh_Medicine_Database%20(1).json?v=20261227-2';
- const rawCatalogue='https://raw.githubusercontent.com/MediWorld9/mediworld/main/MediWorld_Bangladesh_Medicine_Database%20(1).json';
- try{
-  let res=await fetch(cataloguePath,{cache:'no-store'});
-  if(!res.ok)res=await fetch(rawCatalogue,{cache:'no-store'});
-  if(!res.ok)throw new Error('Medicine catalogue HTTP '+res.status);
-  const data=await res.json();
-  if(!data||!Array.isArray(data.records))throw new Error('Medicine catalogue format is invalid');
-  localRecords=data.records;
+ const file='MediWorld_Bangladesh_Medicine_Database%20%281%29.json';
+ const candidates=[
+  new URL('./MediWorld_Bangladesh_Medicine_Database%20(1).json?v=2.0',document.baseURI).href,
+  'https://raw.githubusercontent.com/MediWorld9/mediworld/main/'+file,
+  'https://cdn.jsdelivr.net/gh/MediWorld9/mediworld@main/'+file
+ ];
+ let lastError=null;
+ for(const url of candidates){
   try{
-   let extra=await fetch('./MediWorld_Condoms.json?v=20261227-2',{cache:'no-store'});
-   if(!extra.ok)extra=await fetch('https://raw.githubusercontent.com/MediWorld9/mediworld/main/MediWorld_Condoms.json',{cache:'no-store'});
-   if(extra.ok){const pack=await extra.json();if(Array.isArray(pack.records))localRecords=localRecords.concat(pack.records);}
-  }catch(extraError){console.warn('Optional additional catalogue unavailable:',extraError);}
-  localRecords=dedupeMedicineRecords(localRecords);
-  console.info('MediWorld Bangladesh catalogue loaded:',localRecords.length,'unique records');
-  return localRecords.length;
- }catch(e){localRecords=[];console.error('Bangladesh medicine catalogue could not be loaded:',e);return 0;}
+   const res=await fetch(url,{cache:'no-store'});
+   if(!res.ok)throw new Error('Database HTTP '+res.status+' from '+url);
+   const data=await res.json();
+   if(!data||!Array.isArray(data.records)||!data.records.length)throw new Error('Database contains no records');
+   localRecords=dedupeMedicineRecords(data.records);
+   try{
+    const extra=await fetch(new URL('./MediWorld_Condoms.json?v=2.1',document.baseURI).href,{cache:'no-store'});
+    if(extra.ok){const pack=await extra.json();if(Array.isArray(pack.records))localRecords=dedupeMedicineRecords(localRecords.concat(pack.records));}
+   }catch(extraError){console.warn('Optional catalogue unavailable:',extraError);}
+   databaseLoadError='';
+   console.info('MediWorld Bangladesh catalogue loaded:',localRecords.length,'unique records from',url);
+   return;
+  }catch(e){lastError=e;console.warn('Catalogue source failed; trying fallback:',e);}
+ }
+ localRecords=[];
+ databaseLoadError=String(lastError||'Unknown database loading error');
+ console.error('Bangladesh medicine catalogue could not be loaded:',lastError);
 }
 const localDatabaseReady=loadLocal();
 history.replaceState({mwPage:'home'},'',location.pathname+location.search);
