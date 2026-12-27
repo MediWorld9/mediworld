@@ -155,8 +155,15 @@ footer .footer-brand-copy .social-links{order:2!important;display:flex!important
 'use strict';
 const app=document.getElementById('app');
 const categories=[['Allopathic / এলোপ্যাথিক','💊'],['Ayurvedic / আয়ুর্বেদিক','🌿'],['Unani / ইউনানি','🍃'],['Herbal / হারবাল','🌱'],['Homeopathic / হোমিওপ্যাথিক','⚕️'],['Biochemic / বায়োকেমিক','🧪']];
-const samples=[];
-let saved=JSON.parse(localStorage.getItem('mw-saved')||'[]');
+const samples=[
+ {name:'Paracetamol',generic:'Acetaminophen',category:'Pain Relief'},
+ {name:'Ibuprofen',generic:'Ibuprofen',category:'Pain Relief'},
+ {name:'Cetirizine',generic:'Cetirizine hydrochloride',category:'Allergy'},
+ {name:'Amoxicillin',generic:'Amoxicillin',category:'Antibiotics'},
+ {name:'Metformin',generic:'Metformin hydrochloride',category:'Diabetes'},
+ {name:'Vitamin D3',generic:'Cholecalciferol',category:'Vitamins'}
+];
+let saved=[];try{const stored=JSON.parse(localStorage.getItem('mw-saved')||'[]');saved=Array.isArray(stored)?stored:[];}catch(error){console.warn('Saved medicines data was invalid; starting with an empty list.',error);saved=[];}
 let liveRecords=[];
 let localRecords=[];
 let lastTerm='';
