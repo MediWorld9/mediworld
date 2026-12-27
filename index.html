@@ -153,6 +153,7 @@ let saved=JSON.parse(localStorage.getItem('mw-saved')||'[]');
 let liveRecords=[];
 let localRecords=[];
 let lastTerm='';
+let lastCategory='';
 
 const infoPages={
  about:{title:'About Us',titleBn:'আমাদের সম্পর্কে',body:'<p>MediWorld is a medicine-information project designed to help people explore medicine names and learn where to verify product information.</p><p>Our catalogue is a work in progress. It is not a government medicine registry and does not replace advice from a qualified pharmacist or doctor.</p>',bodyBn:'<p>MediWorld একটি ওষুধ-তথ্যভিত্তিক প্ল্যাটফর্ম। এখানে ওষুধের নাম খুঁজে পাওয়া এবং নির্ভরযোগ্য উৎস থেকে তথ্য যাচাই করতে সাহায্য করা হয়।</p><p>আমাদের তালিকা এখনো উন্নয়নাধীন। এটি সরকারি ওষুধ নিবন্ধন তালিকা নয় এবং চিকিৎসক বা ফার্মাসিস্টের পরামর্শের বিকল্পও নয়।</p>'},
@@ -225,9 +226,10 @@ async function showSample(name){
   document.getElementById('sampleStatus').textContent='No matching official FDA label was found. This sample does not yet have verified company, use and side-effect details in MediWorld. Try Medicine search with the active ingredient or consult a pharmacist.';
  }
 }
-function renderSearch(q='',category=''){
+function renderSearch(q='',category='',fromHistory=false){
  window.currentDetail=null;
- lastTerm=q;
+ lastTerm=q;lastCategory=category;
+ if(!fromHistory){const state={mwPage:'search',query:q,category};if(history.state?.mwPage==='home'||!history.state){history.pushState(state,'',location.pathname+location.search);}else{history.replaceState(state,'',location.pathname+location.search);}}
  app.innerHTML=`<section class="card"><h2>Search Bangladesh medicines</h2><p class="muted">বাংলাদেশের ওষুধের পরিচিতি-তথ্যের তালিকায় খুঁজুন।</p><label for="medicineType" class="small">Medicine system / ওষুধের ধরন</label><select id="medicineType"><option value="">All systems / সব ধরন</option><option value="allopathic">Allopathic / এলোপ্যাথিক</option><option value="unani">Unani / ইউনানি</option><option value="ayurvedic">Ayurvedic / আয়ুর্বেদিক</option><option value="homeopathic">Homeopathic / হোমিওপ্যাথিক</option><option value="biochemic">Biochemic / বায়োকেমিক</option><option value="herbal">Herbal / হারবাল</option><option value="sexual wellness">Sexual Wellness / যৌনস্বাস্থ্য</option></select><div class="searchrow"><input id="query" placeholder="Brand, generic, manufacturer…" value="${esc(q)}"><button class="primary" id="searchBtn">Search</button></div><p class="small">Source: user-uploaded Bangladesh medicine catalogue (MedEx-style CSV). This is not the official DGDA register or a complete national list. Only Allopathic and Herbal records are currently included.</p><div id="status" class="muted section">Enter a medicine name to search.</div><div id="results" class="results"></div><div class="small section">Official Bangladesh references: <a href="https://dgda.gov.bd/" target="_blank" rel="noopener">DGDA</a> · <a href="https://fhir.dghs.gov.bd/core/0.4.6/ValueSet-dgda-registered-drugs.html" target="_blank" rel="noopener">DGHS registered-drugs terminology</a>.</div><div class="warning section">A label record is not a personal recommendation. Never use this page to choose a dose or change treatment without a pharmacist or doctor.</div></section>`;
  const input=document.getElementById('query');
  document.getElementById('searchBtn').onclick=()=>runSearch(input.value,category);
@@ -291,14 +293,14 @@ function showFDA(r){
 }
 function showDetails(name,fields,source,url,date,record=null){
  window.currentDetail={name,fields,source,url,date,record};
- if(!history.state||history.state.mwDetail!==true){history.pushState({mwDetail:true},'',location.pathname+location.search+'#medicine-detail');}
+ if(!history.state||history.state.mwPage!=='detail'){history.pushState({mwPage:'detail',returnPage:'search',query:lastTerm,category:lastCategory},'',location.pathname+location.search+'#medicine-detail');}
  const imageSearchUrl='https://www.google.com/search?tbm=isch&q='+encodeURIComponent([name,record&&record.strength,record&&record.manufacturer,'medicine pack'].filter(Boolean).join(' '));
  const napaPack=!!(record&&/^napa$/i.test(name)&&/500\s*mg/i.test(record.strength||'')&&/tablet/i.test(record.dosage_form||''));
  const displayImage=napaPack?'https://beximco-pharma.com/cdn/bpl/product/img/napa-1.jpg':(record&&record.image_url||'');
  const imageOk=!!(record&&record.image_verified===true&&record.image_url&&record.image_source_url);
  const photo=napaPack?`<img src="${displayImage}" alt="Napa 500 mg Paracetamol tablet pack" style="width:100%;max-width:320px;max-height:260px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:white;padding:8px" loading="lazy"><p class="small">Napa 500 mg product image · <a href="https://beximco-pharma.com/products/brand-details/napa" target="_blank" rel="noopener">Official Beximco image source</a>. MediWorld · Medicine information. Confirm the actual pack and expiry before use.</p>`:imageOk?`<img src="${esc(record.image_url)}" alt="Verified product image for ${esc(name)}" style="width:100%;max-width:260px;max-height:220px;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:white;padding:8px" referrerpolicy="no-referrer"><p class="small">Product image source: <a href="${esc(record.image_source_url)}" target="_blank" rel="noopener">verify image source</a></p>`:`<div class="upload" style="max-width:320px"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pill_1.jpg?width=480" alt="Illustrative photograph of assorted pills, not the exact medicine" style="width:100%;max-width:280px;max-height:190px;object-fit:contain;border-radius:10px;background:white" loading="lazy"><b>Illustrative medicine photo — not this product's pack</b><p class="small">This general pills photo is for visual reference only. It does not identify the medicine shown on this page.</p><p class="small">Photo: Pixabay via Wikimedia Commons · <a href="https://commons.wikimedia.org/wiki/File:Pill_1.jpg" target="_blank" rel="noopener">source</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 licence</a>.</p><p class="small"><a href="${imageSearchUrl}" target="_blank" rel="noopener">Search Google Images for this exact medicine</a></p><p class="small">Check brand, strength, dosage form and manufacturer before trusting a result.</p></div>`;
  const bn=document.getElementById('language')?.value==='বাংলা'; const bnField={'What it is used for':'uses_bn','Potential benefits':'benefits_bn','Possible side effects / harms':'side_effects_bn','Warnings':'warnings_bn','Interactions':'interactions_bn','Dosage information':'dosage_label_bn'}; const bnTitle={'Company':'কোম্পানি','What it is used for':'কী কাজে ব্যবহার হয়','Potential benefits':'সম্ভাব্য উপকারিতা','Possible side effects / harms':'সম্ভাব্য পার্শ্বপ্রতিক্রিয়া / ক্ষতি','Warnings':'সতর্কতা','Interactions':'অন্যান্য ওষুধের সঙ্গে প্রতিক্রিয়া','Dosage information':'সেবনের মাত্রা'}; const detailHtml=fields.filter(x=>x[1]).map(([h,v])=>{const translated=record&&bnField[h]&&record[bnField[h]];const value=bn?(translated||({'Not yet verified for this exact product.':'এই নির্দিষ্ট পণ্যের তথ্য এখনো যাচাই করা হয়নি।','Not provided. Do not use this page to decide a dose.':'তথ্য দেওয়া নেই। ডোজ নির্ধারণে এই পৃষ্ঠা ব্যবহার করবেন না।'}[v]||v)):v;return `<div class="detailblock"><h3>${bn?(bnTitle[h]||h):h}</h3><p class="muted detail-copy">${esc(value)}</p></div>`;}).join(''); app.innerHTML=`<button class="secondary" id="back">← ${bn?'ফলাফলে ফিরে যান':'Back to results'}</button><section class="card section">${photo}<h1>${esc(name)}</h1>${detailHtml}<div class="detailblock small">Source: ${esc(source||'Not provided')}<br>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Open source</a>`:''}<br>Record date: ${esc(date||'Not supplied')}</div><div class="danger section">This information is for education only, not personal medical advice. Benefits and side effects depend on the exact product and person. Ask a pharmacist or doctor before use.</div></section>`;
- document.getElementById('back').onclick=()=>renderSearch(lastTerm);
+ document.getElementById('back').onclick=()=>history.back();
 }
 function renderPhoto(){
  app.innerHTML=`<section class="card"><h2>📷 Medicine photo lookup</h2><p class="muted">Choose a clear photo of the medicine box, label or blister pack.</p><div class="upload section"><input type="file" id="photo" accept="image/*"><img id="preview" class="hidden" style="max-width:100%;max-height:280px;object-fit:contain;margin:15px auto;border-radius:12px" alt="Medicine photo preview"><p class="small" id="photoStatus">Image preview only — automatic identification is not connected.</p></div><div class="danger">Do not take medicine based only on a photo. Confirm the active ingredient, strength and manufacturer with a pharmacist.</div></section>`;
@@ -392,7 +394,7 @@ const homeBrand=document.getElementById('homeBrand');
 function goHomeFromBrand(){history.replaceState(null,'',location.pathname+location.search);renderHome();applyLanguage();window.scrollTo({top:0,behavior:'smooth'});}
 homeBrand.addEventListener('click',goHomeFromBrand);
 homeBrand.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHomeFromBrand();}});
-window.addEventListener('popstate',()=>{if(window.currentDetail){window.currentDetail=null;renderHome();applyLanguage();window.scrollTo(0,0);}});
+window.addEventListener('popstate',e=>{const state=e.state||{mwPage:'home'};if(state.mwPage==='search'){window.currentDetail=null;renderSearch(state.query||lastTerm,state.category||lastCategory,true);applyLanguage();window.scrollTo(0,0);}else{window.currentDetail=null;renderHome();applyLanguage();window.scrollTo(0,0);}});
 document.getElementById('homeSearch').onclick=()=>renderSearch(document.getElementById('homeQuery').value);
 document.getElementById('homeQuery').onkeydown=e=>{if(e.key==='Enter')renderSearch(e.target.value);};
 document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>renderSearch(b.dataset.category));
@@ -410,6 +412,7 @@ async function loadLocal(){
  }
 }
 const localDatabaseReady=loadLocal();
+history.replaceState({mwPage:'home'},'',location.pathname+location.search);
 renderHome();
 applyLanguage();
 })();
