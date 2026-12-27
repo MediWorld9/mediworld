@@ -350,12 +350,13 @@ async function runSearch(q,category=''){
  if(!document.getElementById('status'))return;
  const selectedType=document.getElementById('medicineType')?.value||'';
  const needle=term.toLocaleLowerCase().replace(/\s+/g,' ').trim();
+ const bn=document.getElementById('language')?.value==='বাংলা';
  const searchableFields=r=>[r.brand_name,r.generic_name,r.strength,r.dosage_form,r.manufacturer,...(Array.isArray(r.alternate_names)?r.alternate_names:[])].filter(Boolean);
+ const searchAliases={'নাপা':'napa','প্যারাসিটামল':'paracetamol','আইবুপ্রোফেন':'ibuprofen','সিটিরিজিন':'cetirizine','অ্যামোক্সিসিলিন':'amoxicillin','মেটফরমিন':'metformin','ওমিপ্রাজল':'omeprazole'};
+ const searchNeedles=[needle,...(searchAliases[needle]?[searchAliases[needle]]:[])];
  const matchesTerm=r=>searchableFields(r).some(value=>{
-  const field=String(value).toLocaleLowerCase().replace(/\\s+/g,' ').trim();
-  if(field===needle||field.startsWith(needle))return true;
-  if(needle.includes(' ')&&field.includes(needle))return true;
-  return field.split(/[^\p{L}\p{N}]+/u).some(token=>token.startsWith(needle));
+  const field=String(value).toLocaleLowerCase().replace(/\s+/g,' ').trim();
+  return searchNeedles.some(n=>field===n||field.startsWith(n)||(n.includes(' ')&&field.includes(n))||field.split(/[^\p{L}\p{N}]+/u).some(token=>token.startsWith(n)));
  });
  const local=localRecords.filter(r=>
   (!selectedType||String(r.medicine_type||'').toLowerCase()===selectedType)&&(!term||matchesTerm(r))&&(!category||matchesPopularCategory(r,category))
@@ -365,9 +366,9 @@ async function runSearch(q,category=''){
    String(r.generic_name||'').toLocaleLowerCase().startsWith(needle)?2:3;
   return rank(a)-rank(b);
  });
- out.innerHTML=local.map((r,i)=>'<button class="drug" data-local="'+i+'"><div class="small">বাংলাদেশের ওষুধ</div><b>'+esc(r.brand_name||r.generic_name)+'</b><div class="small">'+esc(r.generic_name||'')+'</div><div class="small">'+esc(r.strength||'')+' '+esc(r.dosage_form||'')+'</div><div class="small">'+esc(r.manufacturer||'কোম্পানির তথ্য নেই')+'</div><span class="pill">'+esc(r.medicine_type||'Bangladesh')+'</span></button>').join('')||'<p class="muted">এই নামের বাংলাদেশি ওষুধের রেকর্ড এখনো ডেটাবেজে নেই।</p>';
+ out.innerHTML=local.map((r,i)=>'<button class="drug" data-local="'+i+'"><div class="small">'+(bn?'বাংলাদেশের ওষুধ':'Bangladesh medicine')+'</div><b>'+esc(r.brand_name||r.generic_name)+'</b><div class="small">'+esc(r.generic_name||'')+'</div><div class="small">'+esc(r.strength||'')+' '+esc(r.dosage_form||'')+'</div><div class="small">'+esc(r.manufacturer||(bn?'কোম্পানির তথ্য নেই':'Company not listed'))+'</div><span class="pill">'+esc(r.medicine_type||'Bangladesh')+'</span></button>').join('')||'<p class="muted">'+(bn?'এই নামের বাংলাদেশি ওষুধের রেকর্ড পাওয়া যায়নি। অন্য বানান বা জেনেরিক নাম দিয়ে খুঁজুন।':'No Bangladesh medicine record found. Try another spelling or the generic name.')+'</p>';
  document.querySelectorAll('[data-local]').forEach(b=>b.onclick=()=>showLocal(local[Number(b.dataset.local)]));
- status.textContent=local.length?(category?category+' বিভাগে '+local.length+'টি সম্ভাব্য ওষুধ পাওয়া গেছে। বিস্তারিত দেখতে ওষুধে চাপ দিন।':'বাংলাদেশের '+local.length+'টি রেকর্ড পাওয়া গেছে। বিস্তারিত দেখতে ওষুধে চাপ দিন।'):(category?category+' বিভাগের জন্য এই ডেটাবেজে মেলানো ওষুধ পাওয়া যায়নি।':'বাংলাদেশি ডেটাবেজে মেলেনি। অন্য বানান বা জেনেরিক নাম দিয়ে খুঁজুন।');
+ status.textContent=local.length?(bn?(category?category+' বিভাগে '+local.length+'টি সম্ভাব্য ওষুধ পাওয়া গেছে। বিস্তারিত দেখতে ওষুধে চাপ দিন।':'বাংলাদেশের '+local.length+'টি রেকর্ড পাওয়া গেছে। বিস্তারিত দেখতে ওষুধে চাপ দিন।'):(local.length+' matching medicine record(s) found. Select a medicine for details.')):(bn?(category?category+' বিভাগের জন্য কোনো ওষুধ পাওয়া যায়নি।':'বাংলাদেশি ডেটাবেজে মেলেনি। অন্য বানান বা জেনেরিক নাম দিয়ে খুঁজুন.'):(category?'No medicines found in this category.':'No match in the Bangladesh catalogue. Try another spelling or generic name.'));
 }
 async function showLocal(r){
  const missing='Not yet verified for this exact product.';
@@ -470,7 +471,7 @@ function renderSaved(){
 }
 function page(p){setNav(p);if(p==='home')renderHome();if(p==='search')renderSearch();if(p==='photo')renderPhoto();if(p==='saved')renderSaved();if(typeof applyLanguage==='function')applyLanguage();}
 document.querySelectorAll('.navbtn,.bottom-link[data-page]').forEach(b=>b.onclick=()=>page(b.dataset.page));
-document.getElementById('globalSearchBtn').onclick=()=>{const q=document.getElementById('globalQuery').value.trim();if(q){setNav('search');renderSearch(q);}};
+document.getElementById('globalSearchBtn').onclick=()=>{const q=document.getElementById('globalQuery').value.trim();setNav('search');renderSearch(q);};
 document.getElementById('globalQuery').onkeydown=e=>{if(e.key==='Enter')document.getElementById('globalSearchBtn').click();};
 
 const uiTranslations={
@@ -540,10 +541,13 @@ function applyLanguage(){
   const translated=uiTranslations[trimmed];
   if(translated!==undefined)node.nodeValue=original.replace(trimmed,bn?translated:trimmed);
  }
+ const query=document.getElementById('query');if(query)query.placeholder=bn?'ব্র্যান্ড, জেনেরিক বা কোম্পানির নাম লিখুন…':'Brand, generic, manufacturer…';
+ const searchButton=document.getElementById('searchBtn');if(searchButton)searchButton.textContent=bn?'খুঁজুন':'Search';
+ const type=document.getElementById('medicineType');if(type){const labels=bn?['সব ধরনের ওষুধ','এলোপ্যাথিক','ইউনানি','আয়ুর্বেদিক','হোমিওপ্যাথিক','বায়োকেমিক','হারবাল','যৌনস্বাস্থ্য']:['All systems','Allopathic','Unani','Ayurvedic','Homeopathic','Biochemic','Herbal','Sexual Wellness'];Array.from(type.options).forEach((o,i)=>{if(labels[i])o.textContent=labels[i];});}
  const overlay=document.getElementById('infoOverlay');
  if(overlay&&!overlay.classList.contains('hidden')&&window.currentInfoKey)openInfo(window.currentInfoKey);
 }
-document.getElementById('language').onchange=()=>{applyLanguage();if(window.currentDetail){const d=window.currentDetail;showDetails(d.name,d.fields,d.source,d.url,d.date,d.record);}};
+document.getElementById('language').onchange=()=>{applyLanguage();if(window.currentDetail){const d=window.currentDetail;showDetails(d.name,d.fields,d.source,d.url,d.date,d.record);}else if(history.state?.mwPage==='search'){renderSearch(lastTerm,lastCategory,true);applyLanguage();}};
 // The previous whole-app MutationObserver retriggered itself because applyLanguage rewrites nav markup.
 // Language updates are now applied explicitly after page renders.
 
@@ -554,7 +558,7 @@ homeBrand.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.prev
 window.addEventListener('popstate',e=>{const state=e.state||{mwPage:'home'};if(state.mwPage==='search'){window.currentDetail=null;renderSearch(state.query||lastTerm,state.category||lastCategory,true);applyLanguage();window.scrollTo(0,0);}else{window.currentDetail=null;renderHome();applyLanguage();window.scrollTo(0,0);}});
 document.getElementById('homeSearch').onclick=()=>renderSearch(document.getElementById('homeQuery').value);
 document.getElementById('homeQuery').onkeydown=e=>{if(e.key==='Enter')renderSearch(e.target.value);};
-document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>renderSearch(b.dataset.category));
+document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{setNav('search');renderSearch('',b.dataset.category);});
 function dedupeMedicineRecords(records){
  const clean=value=>String(value||'').toLocaleLowerCase().replace(/\s+/g,' ').trim();
  const score=r=>['brand_name','generic_name','strength','dosage_form','manufacturer','alternate_names'].reduce((n,k)=>n+(Array.isArray(r[k])?r[k].length:String(r[k]||'').length>0?1:0),0);
