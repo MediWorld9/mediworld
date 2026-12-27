@@ -330,16 +330,45 @@ function showFDA(r){
  const fields=[['Company',r.manufacturer],['What it is used for',r.uses],['Potential benefits',r.uses],['Possible side effects / harms',r.effects],['Warnings',r.warnings]];
  showDetails(r.name,fields,'U.S. FDA openFDA',FDA_SOURCE,r.updated,r);
 }
+async function translateDetailToBangla(text){
+ const value=String(text||'');if(!value.trim())return value;
+ const cacheKey='mw-bn-translation-v1:'+value;
+ try{const cached=localStorage.getItem(cacheKey);if(cached)return cached;}catch(e){}
+ try{
+  const chunks=value.match(/[\\s\\S]{1,3000}/g)||[value];const translated=[];
+  for(const chunk of chunks){
+   const endpoint='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=bn&dt=t&q='+encodeURIComponent(chunk);
+   const response=await fetch(endpoint);if(!response.ok)throw new Error('Translation unavailable');
+   const data=await response.json();translated.push((data[0]||[]).map(part=>part[0]||'').join(''));
+  }
+  const result=translated.join('');
+  try{localStorage.setItem(cacheKey,result);}catch(e){}
+  return result||value;
+ }catch(e){return value;}
+}
 function showDetails(name,fields,source,url,date,record=null){
  window.currentDetail={name,fields,source,url,date,record};
  if(!history.state||history.state.mwPage!=='detail'){history.pushState({mwPage:'detail',returnPage:'search',query:lastTerm,category:lastCategory},'',location.pathname+location.search+'#medicine-detail');}
- const imageSearchUrl='https://www.google.com/search?tbm=isch&q='+encodeURIComponent([name,record&&record.strength,record&&record.manufacturer,'medicine pack'].filter(Boolean).join(' '));
- const napaPack=!!(record&&/^napa$/i.test(name)&&/500\s*mg/i.test(record.strength||'')&&/tablet/i.test(record.dosage_form||''));
- const displayImage=napaPack?'https://beximco-pharma.com/cdn/bpl/product/img/napa-1.jpg':(record&&record.image_url||'');
- const imageOk=!!(record&&record.image_verified===true&&record.image_url&&record.image_source_url);
- const photo='';
- const bn=document.getElementById('language')?.value==='বাংলা'; const bnField={'What it is used for':'uses_bn','Potential benefits':'benefits_bn','Possible side effects / harms':'side_effects_bn','Warnings':'warnings_bn','Interactions':'interactions_bn','Dosage information':'dosage_label_bn'}; const bnTitle={'Company':'কোম্পানি','What it is used for':'কী কাজে ব্যবহার হয়','Potential benefits':'সম্ভাব্য উপকারিতা','Possible side effects / harms':'সম্ভাব্য পার্শ্বপ্রতিক্রিয়া / ক্ষতি','Warnings':'সতর্কতা','Interactions':'অন্যান্য ওষুধের সঙ্গে প্রতিক্রিয়া','Dosage information':'সেবনের মাত্রা'}; const detailHtml=fields.filter(x=>x[1]).map(([h,v])=>{const translated=record&&bnField[h]&&record[bnField[h]];const value=bn?(translated||({'Not yet verified for this exact product.':'এই নির্দিষ্ট পণ্যের তথ্য এখনো যাচাই করা হয়নি।','Not provided. Do not use this page to decide a dose.':'তথ্য দেওয়া নেই। ডোজ নির্ধারণে এই পৃষ্ঠা ব্যবহার করবেন না।'}[v]||v)):v;return `<div class="detailblock"><h3>${bn?(bnTitle[h]||h):h}</h3><p class="muted detail-copy">${esc(value)}</p></div>`;}).join(''); app.innerHTML=`<button class="secondary" id="back">← ${bn?'ফলাফলে ফিরে যান':'Back to results'}</button><section class="card section">${photo}<h1>${esc(name)}</h1>${detailHtml}<div class="detailblock small">Source: ${esc(source||'Not provided')}<br>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Open source</a>`:''}<br>Record date: ${esc(date||'Not supplied')}</div><div class="danger section">This information is for education only, not personal medical advice. Benefits and side effects depend on the exact product and person. Ask a pharmacist or doctor before use.</div></section>`;
+ const bn=document.getElementById('language')?.value==='বাংলা';
+ const bnField={'What it is used for':'uses_bn','Potential benefits':'benefits_bn','Possible side effects / harms':'side_effects_bn','Warnings':'warnings_bn','Warnings and contraindications':'warnings_bn','Interactions':'interactions_bn','Dosage information':'dosage_label_bn'};
+ const bnTitle={'Company':'কোম্পানি','What it is used for':'কী কাজে ব্যবহার হয়','Potential benefits':'সম্ভাব্য উপকারিতা','Possible side effects / harms':'সম্ভাব্য পার্শ্বপ্রতিক্রিয়া / ক্ষতি','Warnings':'সতর্কতা','Warnings and contraindications':'সতর্কতা ও যেসব ক্ষেত্রে ব্যবহার করা যাবে না','Interactions':'অন্যান্য ওষুধের সঙ্গে প্রতিক্রিয়া','Dosage information':'সেবনের মাত্রা'};
+ const bnStatic={'Not yet verified for this exact product.':'এই নির্দিষ্ট পণ্যের তথ্য এখনো যাচাই করা হয়নি।','Not provided. Do not use this page to decide a dose.':'তথ্য দেওয়া নেই। ডোজ নির্ধারণে এই পৃষ্ঠা ব্যবহার করবেন না।','Not provided for this exact Bangladesh product. Do not use a foreign label to decide a dose.':'এই নির্দিষ্ট বাংলাদেশি পণ্যের সেবনমাত্রা দেওয়া নেই। বিদেশি লেবেল দেখে ডোজ নির্ধারণ করবেন না।','Not separately stated in the matched official label.':'মিল পাওয়া সরকারি লেবেলে উপকারিতা আলাদাভাবে উল্লেখ করা হয়নি।'};
+ const detailHtml=fields.filter(x=>x[1]).map(([h,v],i)=>{const translated=record&&bnField[h]&&record[bnField[h]];const value=bn?(translated||bnStatic[v]||v):v;return `<div class="detailblock"><h3>${bn?(bnTitle[h]||h):h}</h3><p class="muted detail-copy" data-detail-index="${i}">${esc(value)}</p></div>`;}).join('');
+ const sourceLabel=bn?'তথ্যসূত্র':'Source',openLabel=bn?'তথ্যসূত্র খুলুন':'Open source',dateLabel=bn?'রেকর্ডের তারিখ':'Record date';
+ const disclaimer=bn?'এই তথ্য শুধু শিক্ষামূলক, ব্যক্তিগত চিকিৎসা-পরামর্শ নয়। উপকারিতা ও পার্শ্বপ্রতিক্রিয়া পণ্য ও ব্যক্তিভেদে ভিন্ন হতে পারে। ব্যবহারের আগে ফার্মাসিস্ট বা চিকিৎসকের পরামর্শ নিন।':'This information is for education only, not personal medical advice. Benefits and side effects depend on the exact product and person. Ask a pharmacist or doctor before use.';
+ app.innerHTML=`<button class="secondary" id="back">← ${bn?'ফলাফলে ফিরে যান':'Back to results'}</button><section class="card section"><h1>${esc(name)}</h1>${detailHtml}<div class="detailblock small">${sourceLabel}: ${esc(source||'Not provided')}<br>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${openLabel}</a>`:''}<br>${dateLabel}: ${esc(date||'Not supplied')}</div><div class="danger section">${disclaimer}</div></section>`;
  document.getElementById('back').onclick=()=>history.back();
+ if(bn){
+  const token=window.currentDetail;
+  fields.filter(x=>x[1]).forEach(async ([h,v],i)=>{
+   const already=record&&bnField[h]&&record[bnField[h]];
+   if(already||bnStatic[v])return;
+   const el=app.querySelector('[data-detail-index="'+i+'"]');if(!el)return;
+   const translated=await translateDetailToBangla(v);
+   if(window.currentDetail===token&&document.getElementById('language')?.value==='বাংলা'&&el.isConnected)el.textContent=translated;
+  });
+  if(source){const sourceEl=app.querySelector('.detailblock.small');if(sourceEl){const translatedSource=await translateDetailToBangla(source);if(window.currentDetail===token&&document.getElementById('language')?.value==='বাংলা'&&sourceEl.isConnected)sourceEl.innerHTML='তথ্যসূত্র: '+esc(translatedSource)+'<br>'+(url?`<a href="${esc(url)}" target="_blank" rel="noopener">তথ্যসূত্র খুলুন</a>`:'')+'<br>রেকর্ডের তারিখ: '+esc(date||'উল্লেখ নেই');}}
+ }
 }
 function renderPhoto(){
  app.innerHTML=`<section class="card"><h2>📷 Medicine photo lookup</h2><p class="muted">Choose a clear photo of the medicine box, label or blister pack.</p><div class="upload section"><input type="file" id="photo" accept="image/*"><img id="preview" class="hidden" style="max-width:100%;max-height:280px;object-fit:contain;margin:15px auto;border-radius:12px" alt="Medicine photo preview"><p class="small" id="photoStatus">Image preview only — automatic identification is not connected.</p></div><div class="danger">Do not take medicine based only on a photo. Confirm the active ingredient, strength and manufacturer with a pharmacist.</div></section>`;
