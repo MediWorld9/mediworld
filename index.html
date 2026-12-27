@@ -5,9 +5,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#087fb8">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
 <!-- MediWorld build: bangladesh-only-catalogue-20261214 -->
 <title>MediWorld — Medicine Information</title>
 <style>
@@ -622,7 +619,7 @@ async function loadLocal(){
     try{
      const controller=new AbortController();
      const timer=setTimeout(()=>controller.abort(),20000);
-     const res=await fetch(url,{cache:'no-store',signal:controller.signal});
+     const res=await fetch(url,{signal:controller.signal});
      clearTimeout(timer);
      if(!res.ok)throw new Error('Catalogue chunk HTTP '+res.status);
      const payload=await res.json();
@@ -647,7 +644,7 @@ async function loadLocal(){
   }));
   const condomUrls=['./MediWorld_Condoms.json?v=20261227-1','https://cdn.jsdelivr.net/gh/MediWorld9/mediworld@main/MediWorld_Condoms.json','https://raw.githubusercontent.com/MediWorld9/mediworld/main/MediWorld_Condoms.json'];
   let condomPayload=null;
-  for(const url of condomUrls){try{const res=await fetch(url,{cache:'no-store'});if(!res.ok)throw new Error('Condom catalogue HTTP '+res.status);const data=await res.json();if(!Array.isArray(data.records))throw new Error('Invalid condom catalogue');condomPayload=data;break;}catch(error){console.warn('Condom catalogue fallback:',error);}}
+  for(const url of condomUrls){try{const res=await fetch(url);if(!res.ok)throw new Error('Condom catalogue HTTP '+res.status);const data=await res.json();if(!Array.isArray(data.records))throw new Error('Invalid condom catalogue');condomPayload=data;break;}catch(error){console.warn('Condom catalogue fallback:',error);}}
   if(condomPayload)condomPayload.records.forEach((r,index)=>localRecords.push({
    id:'MW-COND-'+(index+1),brand_name:r.brand_name||'',generic_name:r.generic_name||'Latex condom',
    strength:r.strength||'',dosage_form:r.dosage_form||'Condom',manufacturer:r.manufacturer||'',
