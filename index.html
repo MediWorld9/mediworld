@@ -439,7 +439,7 @@ async function translateDetailToBangla(text){
  const cacheKey='mw-bn-translation-v1:'+value;
  try{const cached=localStorage.getItem(cacheKey);if(cached)return cached;}catch(e){}
  try{
-  const chunks=value.match(/[\\s\\S]{1,3000}/g)||[value];const translated=[];
+  const chunks=value.match(/[\s\S]{1,3000}/g)||[value];const translated=[];
   for(const chunk of chunks){
    const endpoint='https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=bn&dt=t&q='+encodeURIComponent(chunk);
    const response=await fetch(endpoint);if(!response.ok)throw new Error('Translation unavailable');
