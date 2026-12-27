@@ -286,6 +286,24 @@ async function runSearch(q,category=''){
 }
 function showLocal(r){
  const fields=[['Company',r.manufacturer],['What it is used for',r.uses||'Not yet verified for this exact product.'],['Potential benefits',r.benefits||'Not yet verified for this exact product.'],['Possible side effects / harms',r.side_effects||'Not yet verified for this exact product.'],['Warnings',r.warnings||'Not yet verified for this exact product.'],['Interactions',r.interactions||'Not yet verified for this exact product.'],['Dosage information',r.dosage_label||'Not provided. Do not use this page to decide a dose.']];
+ if(r.id==='BD-MEDEX-10452' && /^500\\s*mg$/i.test(r.strength||'') && /tablet/i.test(r.dosage_form||'')){
+  Object.assign(r,{
+   uses:'Fever; common cold and influenza symptoms; headache; toothache; earache; body ache; muscle pain (myalgia); back pain; menstrual cramps (dysmenorrhea); sprains; post-operative/postpartum pain; joint stiffness; and post-vaccination fever or pain in children.',
+   benefits:'Paracetamol reduces pain and fever. It acts mainly in the central nervous system and is thought to reduce prostaglandin production and influence the hypothalamic temperature-regulating center.',
+   dosage_label:'Adults and children over 12 years (standard 500 mg tablet): 1–2 tablets (500–1,000 mg) every 4–6 hours as needed; maximum 8 tablets (4,000 mg) in 24 hours. Follow the exact pack leaflet and professional advice. Do not apply this schedule to Napa syrup, drops, suppositories, IV infusion, or extended-release products. Children need age/weight-appropriate advice from a pharmacist or doctor; consult a doctor before giving paracetamol to an infant under 3 months.',
+   side_effects:'Side effects are uncommon at recommended doses and may include nausea, stomach discomfort, or allergic skin rash. Rarely, blood-count changes or severe skin reactions can occur. Seek urgent help for breathing difficulty, swelling, or a severe rash.',
+   warnings:'Do not exceed the recommended dose: overdose can cause severe liver injury and may initially cause no symptoms. Avoid alcohol and ask a doctor/pharmacist before use if you have liver or kidney disease. Do not combine with other cold, flu, or pain medicines containing paracetamol. Seek emergency care immediately if overdose is suspected, even if you feel well. During pregnancy or breastfeeding, ask a healthcare professional before use.',
+   interactions:'Regular long-term use may increase warfarin’s anticoagulant effect. Phenytoin and carbamazepine may affect paracetamol metabolism and liver risk. Tell your doctor or pharmacist about all medicines you take.',
+   uses_bn:'জ্বর; সাধারণ সর্দি ও ইনফ্লুয়েঞ্জার উপসর্গ; মাথাব্যথা; দাঁতব্যথা; কানে ব্যথা; শরীরব্যথা; পেশির ব্যথা; পিঠব্যথা; মাসিকের ব্যথা; মচকানোজনিত ব্যথা; অস্ত্রোপচার/প্রসব-পরবর্তী ব্যথা; জয়েন্ট শক্ত লাগা; এবং শিশুদের টিকা-পরবর্তী জ্বর বা ব্যথায় প্যারাসিটামল ব্যবহার করা হয়।',
+   benefits_bn:'প্যারাসিটামল ব্যথা কমায় ও জ্বর নামায়। এটি প্রধানত কেন্দ্রীয় স্নায়ুতন্ত্রে কাজ করে এবং হাইপোথ্যালামাসের তাপমাত্রা নিয়ন্ত্রণে প্রভাব ফেলে বলে মনে করা হয়।',
+   dosage_label_bn:'প্রাপ্তবয়স্ক ও ১২ বছরের বেশি (সাধারণ ৫০০ মি.গ্রা. ট্যাবলেট): প্রয়োজনে ৪–৬ ঘণ্টা পর ১–২টি; ২৪ ঘণ্টায় সর্বোচ্চ ৮টি (৪,০০০ মি.গ্রা.)। প্যাকেটের নির্দেশিকা ও চিকিৎসকের পরামর্শ মানুন। এই মাত্রা Napa সিরাপ, ড্রপ, সাপোজিটরি, IV বা extended-release পণ্যে প্রযোজ্য নয়। শিশুদের বয়স/ওজন অনুযায়ী মাত্রার জন্য চিকিৎসক/ফার্মাসিস্টের পরামর্শ নিন; ৩ মাসের কম শিশুকে দেওয়ার আগে চিকিৎসকের পরামর্শ জরুরি।',
+   side_effects_bn:'পার্শ্বপ্রতিক্রিয়া বিরল; বমিভাব, পেটে অস্বস্তি বা অ্যালার্জিজনিত র‍্যাশ হতে পারে। বিরল ক্ষেত্রে রক্তের কোষের পরিবর্তন বা গুরুতর ত্বকের প্রতিক্রিয়া হতে পারে। শ্বাসকষ্ট, ফুলে যাওয়া বা গুরুতর র‍্যাশ হলে জরুরি চিকিৎসা নিন।',
+   warnings_bn:'নির্ধারিত মাত্রার বেশি খাবেন না—অতিরিক্ত প্যারাসিটামল লিভারের মারাত্মক ক্ষতি করতে পারে, শুরুতে লক্ষণ নাও থাকতে পারে। অ্যালকোহল এড়িয়ে চলুন। লিভার/কিডনির রোগ থাকলে আগে পরামর্শ নিন। প্যারাসিটামলযুক্ত অন্য সর্দি-কাশি, ফ্লু বা ব্যথার ওষুধের সঙ্গে খাবেন না। অতিরিক্ত খাওয়ার সন্দেহ হলে ভালো লাগলেও জরুরি চিকিৎসা নিন। গর্ভাবস্থা বা বুকের দুধ খাওয়ানোর সময় চিকিৎসকের পরামর্শ নিন।',
+   interactions_bn:'দীর্ঘদিন নিয়মিত সেবনে warfarin-এর প্রভাব বাড়তে পারে। phenytoin ও carbamazepine প্যারাসিটামলের বিপাক ও লিভারের ঝুঁকিতে প্রভাব ফেলতে পারে। আপনি যে ওষুধগুলো খান তা চিকিৎসক/ফার্মাসিস্টকে জানান।'
+  });
+  r.last_verified='2026-12-27';
+  fields[1][1]=r.uses;fields[2][1]=r.benefits;fields[3][1]=r.side_effects;fields[4][1]=r.warnings;fields[5][1]=r.interactions;fields[6][1]=r.dosage_label;
+ }
  showDetails(r.brand_name||r.generic_name,fields,r.source_name,r.source_url,r.last_verified,r);
 }
 function showFDA(r){
