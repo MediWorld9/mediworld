@@ -286,7 +286,7 @@ async function runSearch(q,category=''){
 }
 function showLocal(r){
  const fields=[['Company',r.manufacturer],['What it is used for',r.uses||'Not yet verified for this exact product.'],['Potential benefits',r.benefits||'Not yet verified for this exact product.'],['Possible side effects / harms',r.side_effects||'Not yet verified for this exact product.'],['Warnings',r.warnings||'Not yet verified for this exact product.'],['Interactions',r.interactions||'Not yet verified for this exact product.'],['Dosage information',r.dosage_label||'Not provided. Do not use this page to decide a dose.']];
- if(r.id==='BD-MEDEX-10452' && /^500\\s*mg$/i.test(r.strength||'') && /tablet/i.test(r.dosage_form||'')){
+ if(r.id==='BD-MEDEX-10452' && /^500\s*mg$/i.test(r.strength||'') && /^tablet$/i.test(r.dosage_form||'')){
   Object.assign(r,{
    uses:'Fever; common cold and influenza symptoms; headache; toothache; earache; body ache; muscle pain (myalgia); back pain; menstrual cramps (dysmenorrhea); sprains; post-operative/postpartum pain; joint stiffness; and post-vaccination fever or pain in children.',
    benefits:'Paracetamol reduces pain and fever. It acts mainly in the central nervous system and is thought to reduce prostaglandin production and influence the hypothalamic temperature-regulating center.',
