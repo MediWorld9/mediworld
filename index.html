@@ -368,7 +368,9 @@ async function runSearch(q,category=''){
   'লোরাটাডিন':'loratadine','আজিথ্রোমাইসিন':'azithromycin','সেফিক্সিম':'cefixime','ডাইক্লোফেনাক':'diclofenac'
  };
  const aliasKey=Object.keys(aliases).sort((a,b)=>b.length-a.length).find(k=>needle===normalizeSearchText(k));
- const terms=aliasKey?normalizeSearchText(aliases[aliasKey]).split(' ').filter(Boolean):[needle];
+ // Brand searches such as Napa 500 mg / Napa 500mg resolve through the active ingredient.
+ const aliasValue=aliasKey?aliases[aliasKey]:(/^napa(?:\\s|$)/.test(needle)?'paracetamol':'');
+ const terms=aliasValue?normalizeSearchText(aliasValue).split(' ').filter(Boolean):[needle];
  const fieldsFor=r=>[r.brand_name,r.generic_name,r.strength,r.dosage_form,r.manufacturer,r.medicine_type,...(Array.isArray(r.alternate_names)?r.alternate_names:[])].map(normalizeSearchText).filter(Boolean);
  const matchesTerm=r=>{
   const fields=fieldsFor(r);
