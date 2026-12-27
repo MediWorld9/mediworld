@@ -330,8 +330,11 @@ function normalizeRecord(r){
  const txt=v=>Array.isArray(v)?v.filter(Boolean).join('\\n\\n'):String(v||'');
  return {name:txt(f.brand_name)||txt(f.generic_name)||'Medicine label',generic:txt(f.generic_name)||txt(f.substance_name),manufacturer:txt(f.manufacturer_name),uses:txt(r.indications_and_usage)||txt(r.purpose),warnings:txt(r.warnings)||txt(r.warnings_and_cautions),effects:txt(r.adverse_reactions),dosage:txt(r.dosage_and_administration),interactions:txt(r.drug_interactions),updated:r.effective_time||'',id:txt(f.set_id)||txt(r.id),image_url:r.image_url||f.image_url||'',image_source_url:r.image_source_url||f.image_source_url||'',image_verified:r.image_verified===true||f.image_verified===true};
 }
+function normalizeSearchText(value){
+ return String(value??'').normalize('NFKD').replace(/[\\u0300-\\u036f]/g,'').toLocaleLowerCase().replace(/[^\\p{L}\\p{N}]+/gu,' ').replace(/\\s+/g,' ').trim();
+}
 function matchesPopularCategory(r,category){
- const text=[r.brand_name,r.generic_name,r.alternate_names].flat().filter(Boolean).join(' ').toLowerCase();
+ const text=normalizeSearchText([r.brand_name,r.generic_name,...(Array.isArray(r.alternate_names)?r.alternate_names:[])].filter(Boolean).join(' '));
  const rules={
  'Pain Relief':/paracetamol|acetaminophen|ibuprofen|naproxen|diclofenac|aceclofenac|ketorolac|mefenamic|aspirin|celecoxib|etoricoxib|tramadol|ketoprofen|indomethacin|piroxicam|meloxicam|nimesulide/,
  'Allergy':/cetirizine|levocetirizine|loratadine|desloratadine|fexofenadine|chlorpheniramine|diphenhydramine|hydroxyzine|promethazine|montelukast|ketotifen|bilastine|rupatadine/,
@@ -343,34 +346,34 @@ function matchesPopularCategory(r,category){
  return !!(rules[category]&&rules[category].test(text));
 }
 async function runSearch(q,category=''){
- const term=(q||'').trim();lastTerm=term;
+ const term=String(q||'').trim();lastTerm=term;lastCategory=category||'';
  const status=document.getElementById('status'),out=document.getElementById('results');
+ if(!status||!out)return;
  if(!term&&!category){status.textContent='Please enter a medicine name or choose a category.';out.innerHTML='';return;}
- status.textContent=category?'Loading '+category+' medicines…':'Loading Bangladesh medicine catalogue…';out.innerHTML='';
  const bn=document.getElementById('language')?.value==='বাংলা';
+ status.textContent=bn?'বাংলাদেশি ওষুধের তালিকা খোঁজা হচ্ছে…':'Searching Bangladesh medicine catalogue…';out.innerHTML='';
  await localDatabaseReady;
- if(!document.getElementById('status'))return;
- if(!localRecords.length&&databaseLoadError){status.textContent=bn?'ওষুধের ডেটাবেজ লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।':'Medicine database could not be loaded. Check your internet connection and try again.';out.innerHTML='';return;}
- const selectedType=document.getElementById('medicineType')?.value||'';
- const needle=term.toLocaleLowerCase().replace(/\s+/g,' ').trim();
- const searchableFields=r=>[r.brand_name,r.generic_name,r.strength,r.dosage_form,r.manufacturer,...(Array.isArray(r.alternate_names)?r.alternate_names:[])].filter(Boolean);
- const searchAliases={'নাপা':'paracetamol','napa':'paracetamol','প্যারাসিটামল':'paracetamol','paracetamol':'paracetamol','আইবুপ্রোফেন':'ibuprofen','ibuprofen':'ibuprofen','সিটিরিজিন':'cetirizine','cetirizine':'cetirizine','অ্যামোক্সিসিলিন':'amoxicillin','amoxicillin':'amoxicillin','মেটফরমিন':'metformin','metformin':'metformin','ওমিপ্রাজল':'omeprazole','omeprazole':'omeprazole'};
- const searchNeedles=[needle,...(searchAliases[needle]?[searchAliases[needle]]:[])];
- const matchesTerm=r=>searchableFields(r).some(value=>{
-  const field=String(value).toLocaleLowerCase().replace(/\s+/g,' ').trim();
-  return searchNeedles.some(n=>field===n||field.startsWith(n)||(n.includes(' ')&&field.includes(n))||field.split(/[^\p{L}\p{N}]+/u).some(token=>token.startsWith(n)));
+ if(!document.getElementById('status')||!document.getElementById('results'))return;
+ const selectedType=normalizeSearchText(document.getElementById('medicineType')?.value||'');
+ const needle=normalizeSearchText(term);
+ const aliasMap={'napa':'paracetamol','napa extra':'paracetamol caffeine','নাপা':'paracetamol','নাপা এক্সট্রা':'paracetamol caffeine','প্যারাসিটামল':'paracetamol','acetaminophen':'paracetamol','আইবুপ্রোফেন':'ibuprofen','সিটিরিজিন':'cetirizine','অ্যামোক্সিসিলিন':'amoxicillin','মেটফরমিন':'metformin','ওমিপ্রাজল':'omeprazole'};
+ const alias=Object.keys(aliasMap).sort((a,b)=>b.length-a.length).find(key=>needle===normalizeSearchText(key)||needle.startsWith(normalizeSearchText(key)+' '));
+ const aliasNeedle=alias?normalizeSearchText(aliasMap[alias]+' '+needle.slice(normalizeSearchText(alias).length).trim()):'';
+ const needles=[needle,aliasNeedle].filter(Boolean);
+ const matchesTerm=r=>{
+  const fields=[r.brand_name,r.generic_name,r.strength,r.dosage_form,r.manufacturer,r.medicine_type,...(Array.isArray(r.alternate_names)?r.alternate_names:[])];
+  return fields.map(normalizeSearchText).filter(Boolean).some(field=>needles.some(n=>field===n||field.includes(n)||field.split(' ').some(token=>token.startsWith(n))));
+ };
+ const local=localRecords.filter(r=>{
+  const type=normalizeSearchText(r.medicine_type||'');
+  return (!selectedType||type===selectedType)&&(!term||matchesTerm(r))&&(!category||matchesPopularCategory(r,category));
+ }).sort((a,b)=>{
+  const score=r=>{const brand=normalizeSearchText(r.brand_name),generic=normalizeSearchText(r.generic_name);if(needles.some(n=>brand===n||generic===n))return 0;if(needles.some(n=>brand.startsWith(n)||generic.startsWith(n)))return 1;return 2;};
+  return score(a)-score(b)||String(a.brand_name||'').localeCompare(String(b.brand_name||''));
  });
- const local=localRecords.filter(r=>
-  (!selectedType||String(r.medicine_type||'').toLowerCase()===selectedType)&&(!term||matchesTerm(r))&&(!category||matchesPopularCategory(r,category))
- ).sort((a,b)=>{
-  const rank=r=>[r.brand_name,r.generic_name].some(v=>String(v||'').toLocaleLowerCase()===needle)?0:
-   String(r.brand_name||'').toLocaleLowerCase().startsWith(needle)?1:
-   String(r.generic_name||'').toLocaleLowerCase().startsWith(needle)?2:3;
-  return rank(a)-rank(b);
- });
- out.innerHTML=local.map((r,i)=>'<button class="drug" data-local="'+i+'"><div class="small">'+(bn?'বাংলাদেশের ওষুধ':'Bangladesh medicine')+'</div><b>'+esc(r.brand_name||r.generic_name)+'</b><div class="small">'+esc(r.generic_name||'')+'</div><div class="small">'+esc(r.strength||'')+' '+esc(r.dosage_form||'')+'</div><div class="small">'+esc(r.manufacturer||(bn?'কোম্পানির তথ্য নেই':'Company not listed'))+'</div><span class="pill">'+esc(r.medicine_type||'Bangladesh')+'</span></button>').join('')||'<p class="muted">'+(bn?'এই নামের বাংলাদেশি ওষুধের রেকর্ড পাওয়া যায়নি। অন্য বানান বা জেনেরিক নাম দিয়ে খুঁজুন।':'No Bangladesh medicine record found. Try another spelling or the generic name.')+'</p>';
- document.querySelectorAll('[data-local]').forEach(b=>b.onclick=()=>showLocal(local[Number(b.dataset.local)]));
- status.textContent=local.length?(bn?(category?category+' বিভাগে '+local.length+'টি সম্ভাব্য ওষুধ পাওয়া গেছে। বিস্তারিত দেখতে ওষুধে চাপ দিন।':'বাংলাদেশের '+local.length+'টি রেকর্ড পাওয়া গেছে। বিস্তারিত দেখতে ওষুধে চাপ দিন।'):(local.length+' matching medicine record(s) found. Select a medicine for details.')):(bn?(category?category+' বিভাগের জন্য কোনো ওষুধ পাওয়া যায়নি।':'বাংলাদেশি ডেটাবেজে মেলেনি। অন্য বানান বা জেনেরিক নাম দিয়ে খুঁজুন.'):(category?'No medicines found in this category.':'No match in the Bangladesh catalogue. Try another spelling or generic name.'));
+ out.innerHTML=local.map((r,i)=>'<button class="drug" data-local="'+i+'"><div class="small">'+(bn?'বাংলাদেশের ওষুধ':'Bangladesh medicine')+'</div><b>'+esc(r.brand_name||r.generic_name)+'</b><div class="small">'+esc(r.generic_name||'')+'</div><div class="small">'+esc(r.strength||'')+' '+esc(r.dosage_form||'')+'</div><div class="small">'+esc(r.manufacturer||(bn?'কোম্পানির তথ্য নেই':'Company not listed'))+'</div><span class="pill">'+esc(r.medicine_type||'Bangladesh')+'</span></button>').join('')||'<p class="muted">'+(bn?'এই নাম বা বিভাগে কোনো রেকর্ড পাওয়া যায়নি। অন্য বানান বা জেনেরিক নাম দিয়ে চেষ্টা করুন।':'No matching medicine records found. Try another spelling or the generic name.')+'</p>';
+ out.querySelectorAll('[data-local]').forEach(b=>b.onclick=()=>showLocal(local[Number(b.dataset.local)]));
+ status.textContent=local.length?(bn?(category?category+' বিভাগে '+local.length+'টি ওষুধ পাওয়া গেছে। বিস্তারিত দেখতে ওষুধে চাপ দিন।':'বাংলাদেশের '+local.length+'টি ওষুধের রেকর্ড পাওয়া গেছে। বিস্তারিত দেখতে ওষুধে চাপ দিন।'):(local.length+' matching medicine record(s) found. Select a medicine for details.')):(bn?'কোনো মিল পাওয়া যায়নি। বানান বা জেনেরিক নাম পরীক্ষা করুন।':'No match found. Check the spelling or try the generic name.');
 }
 async function showLocal(r){
  const missing='Not yet verified for this exact product.';
@@ -550,7 +553,14 @@ function applyLanguage(){
  const overlay=document.getElementById('infoOverlay');
  if(overlay&&!overlay.classList.contains('hidden')&&window.currentInfoKey)openInfo(window.currentInfoKey);
 }
-document.getElementById('language').addEventListener('change',()=>{if(window.currentDetail){const d=window.currentDetail;showDetails(d.name,d.fields,d.source,d.url,d.date,d.record);return;}const current=history.state?.mwPage||'home';if(current==='search'){renderSearch(lastTerm,lastCategory,true);}else if(current==='photo'){renderPhoto();}else if(current==='saved'){renderSaved();}else{renderHome();}applyLanguage();});
+document.getElementById('language').addEventListener('change',()=>{
+ const detail=window.currentDetail,current=history.state?.mwPage||'home';
+ if(detail){showDetails(detail.name,detail.fields,detail.source,detail.url,detail.date,detail.record);return;}
+ if(current==='search'){renderSearch(lastTerm,lastCategory,true);return;}
+ if(current==='photo'){renderPhoto();applyLanguage();return;}
+ if(current==='saved'){renderSaved();applyLanguage();return;}
+ renderHome();applyLanguage();
+});
 // The previous whole-app MutationObserver retriggered itself because applyLanguage rewrites nav markup.
 // Language updates are now applied explicitly after page renders.
 
@@ -575,31 +585,24 @@ function dedupeMedicineRecords(records){
  return Array.from(unique.values());
 }
 async function loadLocal(){
- const candidates=[
-  new URL('./MediWorld_Bangladesh_Medicine_Database%20(1).json?v=1.3',document.baseURI).href,
-  'https://raw.githubusercontent.com/MediWorld9/mediworld/main/MediWorld_Bangladesh_Medicine_Database%20%281%29.json'
- ];
- let lastError=null;
- for(const url of candidates){
+ const cataloguePath='./MediWorld_Bangladesh_Medicine_Database%20(1).json?v=20261227-2';
+ const rawCatalogue='https://raw.githubusercontent.com/MediWorld9/mediworld/main/MediWorld_Bangladesh_Medicine_Database%20(1).json';
+ try{
+  let res=await fetch(cataloguePath,{cache:'no-store'});
+  if(!res.ok)res=await fetch(rawCatalogue,{cache:'no-store'});
+  if(!res.ok)throw new Error('Medicine catalogue HTTP '+res.status);
+  const data=await res.json();
+  if(!data||!Array.isArray(data.records))throw new Error('Medicine catalogue format is invalid');
+  localRecords=data.records;
   try{
-   const res=await fetch(url,{cache:'no-store'});
-   if(!res.ok)throw new Error('Database HTTP '+res.status);
-   const data=await res.json();
-   if(!data||!Array.isArray(data.records)||!data.records.length)throw new Error('Database contains no records');
-   localRecords=data.records;
-   try{
-    const extra=await fetch(new URL('./MediWorld_Condoms.json?v=2',document.baseURI).href,{cache:'no-store'});
-    if(extra.ok){const pack=await extra.json();if(Array.isArray(pack.records))localRecords=localRecords.concat(pack.records);}
-   }catch(extraError){console.warn('Optional catalogue unavailable:',extraError);}
-   localRecords=dedupeMedicineRecords(localRecords);
-   databaseLoadError='';
-   console.info('MediWorld Bangladesh catalogue loaded:',localRecords.length,'unique records');
-   return;
-  }catch(e){lastError=e;console.warn('Catalogue source failed; trying fallback:',e);}
- }
- localRecords=[];
- databaseLoadError=String(lastError||'Unknown database loading error');
- console.error('Bangladesh medicine catalogue could not be loaded:',lastError);
+   let extra=await fetch('./MediWorld_Condoms.json?v=20261227-2',{cache:'no-store'});
+   if(!extra.ok)extra=await fetch('https://raw.githubusercontent.com/MediWorld9/mediworld/main/MediWorld_Condoms.json',{cache:'no-store'});
+   if(extra.ok){const pack=await extra.json();if(Array.isArray(pack.records))localRecords=localRecords.concat(pack.records);}
+  }catch(extraError){console.warn('Optional additional catalogue unavailable:',extraError);}
+  localRecords=dedupeMedicineRecords(localRecords);
+  console.info('MediWorld Bangladesh catalogue loaded:',localRecords.length,'unique records');
+  return localRecords.length;
+ }catch(e){localRecords=[];console.error('Bangladesh medicine catalogue could not be loaded:',e);return 0;}
 }
 const localDatabaseReady=loadLocal();
 history.replaceState({mwPage:'home'},'',location.pathname+location.search);
