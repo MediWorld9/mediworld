@@ -352,7 +352,7 @@ async function runSearch(q,category=''){
  const needle=term.toLocaleLowerCase().replace(/\s+/g,' ').trim();
  const bn=document.getElementById('language')?.value==='বাংলা';
  const searchableFields=r=>[r.brand_name,r.generic_name,r.strength,r.dosage_form,r.manufacturer,...(Array.isArray(r.alternate_names)?r.alternate_names:[])].filter(Boolean);
- const searchAliases={'নাপা':'napa','প্যারাসিটামল':'paracetamol','আইবুপ্রোফেন':'ibuprofen','সিটিরিজিন':'cetirizine','অ্যামোক্সিসিলিন':'amoxicillin','মেটফরমিন':'metformin','ওমিপ্রাজল':'omeprazole'};
+ const searchAliases={'নাপা':'paracetamol','napa':'paracetamol','প্যারাসিটামল':'paracetamol','paracetamol':'paracetamol','আইবুপ্রোফেন':'ibuprofen','ibuprofen':'ibuprofen','সিটিরিজিন':'cetirizine','cetirizine':'cetirizine','অ্যামোক্সিসিলিন':'amoxicillin','amoxicillin':'amoxicillin','মেটফরমিন':'metformin','metformin':'metformin','ওমিপ্রাজল':'omeprazole','omeprazole':'omeprazole'};
  const searchNeedles=[needle,...(searchAliases[needle]?[searchAliases[needle]]:[])];
  const matchesTerm=r=>searchableFields(r).some(value=>{
   const field=String(value).toLocaleLowerCase().replace(/\s+/g,' ').trim();
@@ -556,9 +556,8 @@ function goHomeFromBrand(){history.replaceState(null,'',location.pathname+locati
 homeBrand.addEventListener('click',goHomeFromBrand);
 homeBrand.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHomeFromBrand();}});
 window.addEventListener('popstate',e=>{const state=e.state||{mwPage:'home'};if(state.mwPage==='search'){window.currentDetail=null;renderSearch(state.query||lastTerm,state.category||lastCategory,true);applyLanguage();window.scrollTo(0,0);}else{window.currentDetail=null;renderHome();applyLanguage();window.scrollTo(0,0);}});
-document.getElementById('homeSearch').onclick=()=>renderSearch(document.getElementById('homeQuery').value);
-document.getElementById('homeQuery').onkeydown=e=>{if(e.key==='Enter')renderSearch(e.target.value);};
-document.querySelectorAll('[data-category]').forEach(b=>b.onclick=()=>{setNav('search');renderSearch('',b.dataset.category);});
+
+app.addEventListener('click',e=>{const target=e.target.closest?.('[data-category],#homeSearch');if(!target)return;if(target.matches('[data-category]')){setNav('search');renderSearch('',target.dataset.category);}else if(target.id==='homeSearch'){renderSearch(document.getElementById('homeQuery')?.value||'');}}); app.addEventListener('keydown',e=>{if(e.target?.id==='homeQuery'&&e.key==='Enter'){e.preventDefault();renderSearch(e.target.value);}});
 function dedupeMedicineRecords(records){
  const clean=value=>String(value||'').toLocaleLowerCase().replace(/\s+/g,' ').trim();
  const score=r=>['brand_name','generic_name','strength','dosage_form','manufacturer','alternate_names'].reduce((n,k)=>n+(Array.isArray(r[k])?r[k].length:String(r[k]||'').length>0?1:0),0);
