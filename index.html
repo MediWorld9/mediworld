@@ -298,7 +298,7 @@ async function showLocal(r){
     const payload=await response.json();
     const records=Array.isArray(payload.results)?payload.results:[];
     const wanted=generic.toLowerCase().replace(/[^a-z0-9]+/g,'');
-    const match=records.find(item=>(item.openfda?.generic_name||[]).some(n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'')===wanted))||records[0];
+    const match=records.find(item=>(item.openfda?.generic_name||[]).some(n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'')===wanted));
     if(match){
      const first=v=>Array.isArray(v)?v.filter(Boolean).join('\n\n'):String(v||'');
      if(!r.uses)r.uses=first(match.indications_and_usage)||first(match.purpose);
