@@ -369,21 +369,13 @@ async function runSearch(q,category=''){
  };
  const aliasKey=Object.keys(aliases).sort((a,b)=>b.length-a.length).find(k=>needle===normalizeSearchText(k));
  const searchNeedle=normalizeSearchText(aliasKey?aliases[aliasKey]:needle).replace(/\s+\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml)?$/i,'').trim();
- const fieldsFor=r=>[r.brand_name,r.generic_name,...(Array.isArray(r.alternate_names)?r.alternate_names:[])].map(normalizeSearchText).filter(Boolean);
  const matchesTerm=r=>{
   if(!searchNeedle)return true;
-  const fields=fieldsFor(r);
-  return fields.some(field=>field===searchNeedle||field.startsWith(searchNeedle)||field.split(' ').some(token=>token.startsWith(searchNeedle)));
- };
- const aliasKey=Object.keys(aliases).sort((a,b)=>b.length-a.length).find(k=>needle===normalizeSearchText(k));
- // Brand searches such as Napa 500 mg / Napa 500mg resolve through the active ingredient.
- const aliasValue=aliasKey?aliases[aliasKey]:(/^napa(?:\\s|$)/.test(needle)?'paracetamol':'');
- const terms=aliasValue?normalizeSearchText(aliasValue).split(' ').filter(Boolean):[needle];
- const fieldsFor=r=>[r.brand_name,r.generic_name,r.strength,r.dosage_form,r.manufacturer,r.medicine_type,...(Array.isArray(r.alternate_names)?r.alternate_names:[])].map(normalizeSearchText).filter(Boolean);
- const matchesTerm=r=>{
-  const fields=fieldsFor(r);
-  if(!needle)return true;
-  return fields.some(field=>terms.some(n=>field===n||field.includes(n)||n.includes(field)||field.split(' ').some(token=>token.startsWith(n))));
+  const brand=normalizeSearchText(r.brand_name||'');
+  const generic=normalizeSearchText(r.generic_name||'');
+  const alternates=(Array.isArray(r.alternate_names)?r.alternate_names:[]).map(normalizeSearchText);
+  if(searchNeedle.length===1)return brand.startsWith(searchNeedle)||alternates.some(x=>x.startsWith(searchNeedle));
+  return brand.startsWith(searchNeedle)||generic===searchNeedle||generic.split(' ').some(token=>token.startsWith(searchNeedle))||alternates.some(x=>x.startsWith(searchNeedle));
  };
  const local=localRecords.filter(r=>{
   const type=normalizeSearchText(r.medicine_type||'');
