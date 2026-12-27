@@ -678,3 +678,34 @@ applyLanguage();
 </script>
 </body>
 </html>
+
+
+/* Keep the rotating banner and category cards in separate layout sections */
+#app > .mw-banner-stage{
+  display:block!important;
+  position:relative!important;
+  isolation:isolate;
+  flex:none;
+  margin-bottom:30px!important;
+}
+#app > .category-section{
+  display:block!important;
+  position:relative!important;
+  clear:both;
+  margin-top:0!important;
+  padding-top:0;
+  opacity:1!important;
+  transform:none!important;
+  animation:none!important;
+}
+#app > .category-section .category-grid,
+#app > .category-section .category{
+  position:relative;
+  opacity:1!important;
+  transform:none!important;
+  animation:none!important;
+}
+@media(max-width:600px){
+  #app > .mw-banner-stage{margin-bottom:28px!important}
+  #app > .category-section{margin-top:0!important}
+}
