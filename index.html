@@ -331,9 +331,8 @@ function normalizeRecord(r){
  return {name:txt(f.brand_name)||txt(f.generic_name)||'Medicine label',generic:txt(f.generic_name)||txt(f.substance_name),manufacturer:txt(f.manufacturer_name),uses:txt(r.indications_and_usage)||txt(r.purpose),warnings:txt(r.warnings)||txt(r.warnings_and_cautions),effects:txt(r.adverse_reactions),dosage:txt(r.dosage_and_administration),interactions:txt(r.drug_interactions),updated:r.effective_time||'',id:txt(f.set_id)||txt(r.id),image_url:r.image_url||f.image_url||'',image_source_url:r.image_source_url||f.image_source_url||'',image_verified:r.image_verified===true||f.image_verified===true};
 }
 function normalizeSearchText(value){
- // Normalize English and Bangla medicine names consistently; the previous escaped regex
- // treated the backslashes literally and removed normal letters from search terms.
- return String(value??'').normalize('NFKC').toLocaleLowerCase().replace(/[\\u200c\\u200d]/g,'').replace(/[^\\p{L}\\p{N}]+/gu,' ').replace(/\\s+/g,' ').trim();
+ // Normalize English and Bangla medicine names consistently.
+ return String(value??'').normalize('NFKC').toLocaleLowerCase().replace(/[\u200c\u200d]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').replace(/\s+/g,' ').trim();
 }
 function matchesPopularCategory(r,category){
  const text=normalizeSearchText([r.brand_name,r.generic_name,...(Array.isArray(r.alternate_names)?r.alternate_names:[])].filter(Boolean).join(' '));
