@@ -289,35 +289,41 @@ async function showLocal(r){
  let source=r.source_name||'Bangladesh medicine catalogue';
  let sourceUrl=r.source_url||'';
  let verifiedDate=r.last_verified||'';
- // Fill only blank clinical fields from a matching public FDA label; never overwrite Bangladesh product identity.
+ // Supplement only missing fields using exact active-ingredient matches in public FDA labels.
+ // This is reference information, not confirmation of the Bangladesh brand/product label.
  if(generic && [r.uses,r.side_effects,r.warnings,r.interactions].some(v=>!String(v||'').trim())){
   try{
    const query=encodeURIComponent('openfda.generic_name:"'+generic.toUpperCase().replace(/"/g,'')+'"');
-   const response=await fetch('https://api.fda.gov/drug/label.json?search='+query+'&limit=10');
+   const response=await fetch('https://api.fda.gov/drug/label.json?search='+query+'&limit=25');
    if(response.ok){
     const payload=await response.json();
     const records=Array.isArray(payload.results)?payload.results:[];
-    const wanted=generic.toLowerCase().replace(/[^a-z0-9]+/g,'');
-    const match=records.find(item=>(item.openfda?.generic_name||[]).some(n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,'')===wanted));
-    if(match){
-     const first=v=>Array.isArray(v)?v.filter(Boolean).join('\n\n'):String(v||'');
-     if(!r.uses)r.uses=first(match.indications_and_usage)||first(match.purpose);
-     if(!r.side_effects)r.side_effects=first(match.adverse_reactions);
-     if(!r.warnings)r.warnings=[first(match.warnings),first(match.warnings_and_cautions),first(match.contraindications)].filter(Boolean).join('\n\n');
-     if(!r.interactions)r.interactions=first(match.drug_interactions);
-     // Do not copy U.S. label dosing into a Bangladesh product record: strength and formulation may differ.
-     source='U.S. FDA openFDA label (generic-ingredient match; not a Bangladesh product label)';
+    const normalize=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+    const wanted=normalize(generic);
+    const matches=records.filter(item=>(item.openfda?.generic_name||[]).some(n=>normalize(n)===wanted));
+    const collect=keys=>{
+     const values=[];
+     matches.forEach(item=>keys.forEach(key=>{
+      const raw=item[key];
+      const text=Array.isArray(raw)?raw.filter(Boolean).join('\\n\\n'):String(raw||'');
+      if(text.trim()&&!values.includes(text.trim()))values.push(text.trim());
+     }));
+     return values.slice(0,3).join('\\n\\n— Additional matching FDA label —\\n\\n').slice(0,12000);
+    };
+    if(matches.length){
+     if(!r.uses)r.uses=collect(['indications_and_usage','purpose']);
+     if(!r.side_effects)r.side_effects=collect(['adverse_reactions']);
+     if(!r.warnings)r.warnings=collect(['warnings','warnings_and_cautions','contraindications']);
+     if(!r.interactions)r.interactions=collect(['drug_interactions']);
+     source='U.S. FDA openFDA drug labels — exact generic-name match; reference only, not a Bangladesh product label';
      sourceUrl='https://open.fda.gov/apis/drug/label/';
-     verifiedDate=match.effective_time||'';
+     verifiedDate=matches.map(x=>x.effective_time).filter(Boolean).sort().reverse()[0]||'';
      r.clinical_source=source;r.clinical_source_url=sourceUrl;r.clinical_last_checked=new Date().toISOString().slice(0,10);
     }
    }
   }catch(error){console.warn('Public FDA label lookup unavailable:',error);}
  }
- const fields=[['Company',r.manufacturer],['What it is used for',r.uses||missing],['Potential benefits','Not separately stated in the matched source.'],['Possible side effects / harms',r.side_effects||missing],['Warnings and contraindications',r.warnings||missing],['Interactions',r.interactions||missing],['Dosage information','Not provided for this exact Bangladesh product. Do not use a foreign label to decide a dose.']];
- if(r.id==='BD-MEDEX-10452' && /^500\s*mg$/i.test(r.strength||'') && /^tablet$/i.test(r.dosage_form||'')){
-  fields[1][1]=r.uses||missing;fields[2][1]=r.benefits||'Not separately stated in the matched source.';fields[3][1]=r.side_effects||missing;fields[4][1]=r.warnings||missing;fields[5][1]=r.interactions||missing;fields[6][1]='Not provided for this exact Bangladesh product. Do not use a foreign label to decide a dose.';
- }
+ const fields=[['Company',r.manufacturer],['What it is used for',r.uses||missing],['Potential benefits','Not separately stated in the matched official label.'],['Possible side effects / harms',r.side_effects||missing],['Warnings and contraindications',r.warnings||missing],['Interactions',r.interactions||missing],['Dosage information','Not provided for this exact Bangladesh product. Do not use a foreign label to decide a dose.']];
  showDetails(r.brand_name||r.generic_name,fields,source,sourceUrl,verifiedDate,r);
 }
 function showFDA(r){
