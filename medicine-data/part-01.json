@@ -385,7 +385,23 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 80,
+      "price_currency": "BDT",
+      "price_pack": "200 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29712/amlacid-syrup",
+      "price_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 150,
+          "currency": "BDT",
+          "pack": "450 ml bottle",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/brands/29712/amlacid-syrup"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-30288",
