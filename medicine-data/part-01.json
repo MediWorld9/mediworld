@@ -337,7 +337,30 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 90,
+      "price_currency": "BDT",
+      "price_pack": "100 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/index.php/brands/30450/apelin-syrup",
+      "price_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 150,
+          "currency": "BDT",
+          "pack": "225 ml bottle",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/index.php/brands/30450/apelin-syrup"
+        },
+        {
+          "amount": 300,
+          "currency": "BDT",
+          "pack": "450 ml bottle",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/index.php/brands/30450/apelin-syrup"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-29646",
@@ -440,7 +463,14 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 350,
+      "price_currency": "BDT",
+      "price_pack": "450 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/30288/amlabery-syrup",
+      "price_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-29661",
@@ -464,7 +494,14 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 60,
+      "price_currency": "BDT",
+      "price_pack": "100 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/27660/amcivit-303-ml-syrup",
+      "price_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-29645",
