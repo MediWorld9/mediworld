@@ -867,7 +867,14 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 70,
+      "price_currency": "BDT",
+      "price_pack": "200 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/index.php/brands/29710/acmina-syrup",
+      "price_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-29709",
@@ -904,7 +911,23 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 110,
+      "price_currency": "BDT",
+      "price_pack": "100 gm container",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29708/acmes-chyabanprash-semisolid-preparation",
+      "price_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 200,
+          "currency": "BDT",
+          "pack": "200 gm container",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/brands/29708/acmes-chyabanprash-semisolid-preparation"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-29707",
@@ -916,7 +939,23 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 70,
+      "price_currency": "BDT",
+      "price_pack": "100 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29707/acmes-basok-syrup",
+      "price_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 110,
+          "currency": "BDT",
+          "pack": "200 ml bottle",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/brands/29707/acmes-basok-syrup"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-29650",
