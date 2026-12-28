@@ -200,7 +200,14 @@
       "t": "allopathic",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 22,
+      "price_currency": "BDT",
+      "price_pack": "100 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/index.php/brands/21659/butalin-2-mg-syrup",
+      "price_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-18420",
@@ -331,7 +338,23 @@
       "t": "allopathic",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 22.5,
+      "price_currency": "BDT",
+      "price_pack": "100 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/index.php/generics/1318/salbutamol/brand-names",
+      "price_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 13.3,
+          "currency": "BDT",
+          "pack": "60 ml bottle",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/index.php/generics/1318/salbutamol/brand-names"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-12363",
