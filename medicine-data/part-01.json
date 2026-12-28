@@ -255,7 +255,14 @@
       "t": "allopathic",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 70,
+      "price_currency": "BDT",
+      "price_pack": "250 mg vial",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/index.php/special-segments?__m_asn=Microsoft+Corporation&page=1&sortBy=name",
+      "price_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-27661",
