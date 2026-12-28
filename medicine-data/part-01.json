@@ -1101,7 +1101,29 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 20,
+      "price_currency": "BDT",
+      "price_pack": "per capsule",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/generics/1513/spirulina/brand-names",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 200,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "10 capsules per strip",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/generics/1513/spirulina/brand-names",
+      "price_strip_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 600,
+          "currency": "BDT",
+          "pack": "30 capsules (3 x 10)",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/generics/1513/spirulina/brand-names"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-29720",
