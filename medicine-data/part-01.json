@@ -513,7 +513,30 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 75,
+      "price_currency": "BDT",
+      "price_pack": "100 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29645/alvasin-syrup",
+      "price_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 150,
+          "currency": "BDT",
+          "pack": "225 ml bottle",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/brands/29645/alvasin-syrup"
+        },
+        {
+          "amount": 240,
+          "currency": "BDT",
+          "pack": "450 ml bottle",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/brands/29645/alvasin-syrup"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-28006",
@@ -581,7 +604,20 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 3,
+      "price_currency": "BDT",
+      "price_pack": "per tablet",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29643/alisa-tablet",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 30,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "10 tablets per strip",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/brands/29643/alisa-tablet",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-29868",
@@ -920,7 +956,20 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 5,
+      "price_currency": "BDT",
+      "price_pack": "per tablet",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/13948/biovit-e-200-mg-chewable-tablet/en",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 150,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "30 tablets (1 x 30 pack)",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/brands/13948/biovit-e-200-mg-chewable-tablet/en",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-31161",
