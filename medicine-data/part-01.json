@@ -482,7 +482,14 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 250,
+      "price_currency": "BDT",
+      "price_pack": "130 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/34097/hamdard-amla-166-ml-scalp-solution",
+      "price_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-27660",
@@ -726,7 +733,20 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 20,
+      "price_currency": "BDT",
+      "price_pack": "per tablet",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29752/afrodic-tablet",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 200,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "10 tablets per strip",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/brands/29752/afrodic-tablet",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-27659",
@@ -766,7 +786,23 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 70,
+      "price_currency": "BDT",
+      "price_pack": "100 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29562/adolef-syrup/en",
+      "price_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 110,
+          "currency": "BDT",
+          "pack": "200 ml bottle",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/brands/29562/adolef-syrup/en"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-30871",
@@ -778,7 +814,23 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 47,
+      "price_currency": "BDT",
+      "price_pack": "per sachet",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/generics/1498/probiotic-combination-4-billion/brand-names",
+      "price_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 940,
+          "currency": "BDT",
+          "pack": "20 sachets per pack",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/generics/1498/probiotic-combination-4-billion/brand-names"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-27602",
@@ -790,7 +842,20 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 45,
+      "price_currency": "BDT",
+      "price_pack": "per capsule",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/27602/acteria-4-billion-capsule",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 450,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "10 capsules per strip",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/brands/27602/acteria-4-billion-capsule",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-29710",
