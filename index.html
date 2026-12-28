@@ -394,7 +394,12 @@ async function showLocal(r){
  let sourceUrl=r.source_url||'';
  let verifiedDate=r.last_verified||'';
  const fields=[
-  ...(Number.isFinite(r.price_amount)?[['Price',`৳ ${r.price_amount.toFixed(2)} / ${r.price_pack||'unit'}`]]:[]),
+  ...(Number.isFinite(r.price_amount)?(
+   /tablet|capsule/i.test(r.dosage_form||'')?[
+    ['প্রতি পিস',`৳ ${r.price_amount.toFixed(2)}`],
+    ['প্রতি পাতা',Number.isFinite(r.price_strip_amount)?`৳ ${r.price_strip_amount.toFixed(2)} / ${r.price_strip_pack||'পাতা'}`:'যাচাইকৃত তথ্য পাওয়া যায়নি']
+   ]:[['Price',`৳ ${r.price_amount.toFixed(2)} / ${r.price_pack||'unit'}`]]
+  ):[]),
   ['Company',r.manufacturer],
   ['What it is used for',r.uses||missing],
   ['Potential benefits',r.benefits||'Not separately stated in the matched official label.'],
@@ -658,7 +663,7 @@ async function loadLocal(){
   if(compact.length<20000)throw new Error('Incomplete catalogue: '+compact.length);
   localRecords=compact.map(r=>({
    id:r.id,brand_name:r.b||'',generic_name:r.g||'',strength:r.s||'',dosage_form:r.f||'',
-   price_amount:Number.isFinite(Number(r.price_amount))?Number(r.price_amount):null,price_currency:r.price_currency||'',price_pack:r.price_pack||'',price_type:r.price_type||'',price_source:r.price_source||'',price_source_url:r.price_source_url||'',price_verified_date:r.price_verified_date||'',
+   price_amount:Number.isFinite(Number(r.price_amount))?Number(r.price_amount):null,price_currency:r.price_currency||'',price_pack:r.price_pack||'',price_type:r.price_type||'',price_strip_amount:Number.isFinite(Number(r.price_strip_amount))?Number(r.price_strip_amount):null,price_strip_pack:r.price_strip_pack||'',price_source:r.price_source||'',price_source_url:r.price_source_url||'',price_verified_date:r.price_verified_date||'',
    manufacturer:r.m||'',medicine_type:r.t||'',alternate_names:r.a||[],
    uses:r.uses||'',benefits:r.benefits||'',warnings:r.warnings||'',side_effects:r.side_effects||'',
    interactions:r.interactions||'',dosage_label:r.dosage_label||'',
