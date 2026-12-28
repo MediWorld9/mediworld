@@ -299,7 +299,14 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 70,
+      "price_currency": "BDT",
+      "price_pack": "100 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29715/arkid-syrup",
+      "price_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-29714",
