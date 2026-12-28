@@ -318,7 +318,14 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 90,
+      "price_currency": "BDT",
+      "price_pack": "200 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29714/arjunacard-syrup",
+      "price_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-30450",
@@ -342,7 +349,20 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 5,
+      "price_currency": "BDT",
+      "price_pack": "per capsule",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29646/antiligo-capsule",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 50,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "10 capsules per strip",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/brands/29646/antiligo-capsule",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-31923",
