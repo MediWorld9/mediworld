@@ -1330,7 +1330,14 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 25,
+      "price_currency": "BDT",
+      "price_pack": "per tablet",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/generics/1549/collagen-ii-gags/brand-names",
+      "price_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-29565",
