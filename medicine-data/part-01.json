@@ -592,7 +592,30 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 75,
+      "price_currency": "BDT",
+      "price_pack": "100 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29644/alkuli-syrup",
+      "price_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 120,
+          "currency": "BDT",
+          "pack": "225 ml bottle",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/brands/29644/alkuli-syrup"
+        },
+        {
+          "amount": 185,
+          "currency": "BDT",
+          "pack": "450 ml bottle",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/brands/29644/alkuli-syrup"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-29643",
@@ -666,7 +689,20 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 5,
+      "price_currency": "BDT",
+      "price_pack": "per capsule",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29642/agerd-capsule",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 50,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "10 capsules per strip",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/brands/29642/agerd-capsule",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-29753",
@@ -702,7 +738,23 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 70,
+      "price_currency": "BDT",
+      "price_pack": "100 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/27659/adovas-syrup/en",
+      "price_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 110,
+          "currency": "BDT",
+          "pack": "200 ml bottle",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/brands/27659/adovas-syrup/en"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-29562",
@@ -762,7 +814,20 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 4,
+      "price_currency": "BDT",
+      "price_pack": "per capsule",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/index.php/brands/29709/acmes-spirulina-450-mg-capsule",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 120,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "30 capsules (1 x 30 pack)",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/index.php/brands/29709/acmes-spirulina-450-mg-capsule",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-29708",
