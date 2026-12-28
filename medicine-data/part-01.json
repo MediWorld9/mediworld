@@ -525,7 +525,20 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 22,
+      "price_currency": "BDT",
+      "price_pack": "per capsule",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/28006/altiver-60-mg-capsule",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 220,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "10 capsules per strip",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/brands/28006/altiver-60-mg-capsule",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-29711",
@@ -537,7 +550,14 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 8,
+      "price_currency": "BDT",
+      "price_pack": "per tablet",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/index.php/generics/1742/aloe-indica-hyoscyamus-niger-piper-nigrum?otc=1",
+      "price_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-29644",
@@ -573,7 +593,20 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 12,
+      "price_currency": "BDT",
+      "price_pack": "per capsule",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29868/aliksir-500-mg-capsule",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 120,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "10 capsules per strip",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/brands/29868/aliksir-500-mg-capsule",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-13947",
