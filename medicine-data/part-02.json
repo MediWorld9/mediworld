@@ -67,7 +67,14 @@
       "t": "allopathic",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 270,
+      "price_currency": "BDT",
+      "price_pack": "10 ml vial",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/13997/aritone-10-ml-iv-injection",
+      "price_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-31934",
@@ -167,7 +174,14 @@
       "t": "allopathic",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 700,
+      "price_currency": "BDT",
+      "price_pack": "500 mg vial",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/130/acyvir-500-mg-injection",
+      "price_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-8216",
@@ -248,7 +262,20 @@
       "t": "allopathic",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 50,
+      "price_currency": "BDT",
+      "price_pack": "per tablet",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/index.php/brands/17332/aromatin-1-mg-tablet",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 500,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "10 tablets per strip",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/index.php/brands/17332/aromatin-1-mg-tablet",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-3546",
@@ -357,7 +384,23 @@
       "t": "allopathic",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 55.2,
+      "price_currency": "BDT",
+      "price_pack": "1 ml ampoule",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/index.php/brands/15308/arolak-30-mg-imiv-injection",
+      "price_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 276,
+          "currency": "BDT",
+          "pack": "5 x 1 ml ampoules",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/index.php/brands/15308/arolak-30-mg-imiv-injection"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-26902",
@@ -485,7 +528,23 @@
       "t": "allopathic",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 850,
+      "price_currency": "BDT",
+      "price_pack": "120 metered doses",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/index.php/brands/3928/aroflo-25-mcg-inhaler",
+      "price_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 430,
+          "currency": "BDT",
+          "pack": "60 metered doses",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/index.php/brands/3928/aroflo-25-mcg-inhaler"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-3926",
@@ -535,7 +594,23 @@
       "t": "allopathic",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 6.5,
+      "price_currency": "BDT",
+      "price_pack": "per capsule",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/generics/1049/salmeterol-fluticasone-propionate/brand-names",
+      "price_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 195,
+          "currency": "BDT",
+          "pack": "3 x 10 capsules",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/generics/1049/salmeterol-fluticasone-propionate/brand-names"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-3643",
