@@ -181,6 +181,51 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;ba
  #app>.card.section{padding:18px}
 }
 
+
+/* Refined MediWorld home search button only */
+.global-search button#globalSearchBtn{
+  width:56px;
+  height:56px;
+  flex:0 0 56px;
+  display:grid;
+  place-items:center;
+  padding:0;
+  border:2px solid rgba(255,255,255,.88);
+  border-radius:50%;
+  color:#fff;
+  background:linear-gradient(145deg,#12b8ad 0%,#079b9a 58%,#078b9b 100%);
+  box-shadow:0 5px 12px rgba(5,116,132,.22),inset 0 1px 0 rgba(255,255,255,.25);
+  transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+}
+.global-search button#globalSearchBtn svg{
+  width:29px;
+  height:29px;
+  stroke:currentColor;
+  stroke-width:2.35;
+}
+.global-search button#globalSearchBtn:active{
+  transform:scale(.94);
+  box-shadow:0 2px 6px rgba(5,116,132,.2),inset 0 1px 2px rgba(0,0,0,.08);
+}
+.global-search button#globalSearchBtn:focus-visible{
+  outline:3px solid #073b60;
+  outline-offset:3px;
+}
+@media(hover:hover){
+  .global-search button#globalSearchBtn:hover{
+    filter:brightness(1.06);
+    transform:translateY(-1px);
+    box-shadow:0 7px 16px rgba(5,116,132,.28),inset 0 1px 0 rgba(255,255,255,.3);
+  }
+}
+@media(max-width:440px){
+  .global-search button#globalSearchBtn{
+    width:52px;
+    height:52px;
+    flex-basis:52px;
+  }
+}
+
 </style>
 </head>
 <body>
