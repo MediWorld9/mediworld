@@ -967,7 +967,20 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 6,
+      "price_currency": "BDT",
+      "price_pack": "per capsule",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/index.php/brands/29650/centurin-250-mg-capsule",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 60,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "10 capsules per strip",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/index.php/brands/29650/centurin-250-mg-capsule",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-29648",
@@ -979,7 +992,20 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 2.17,
+      "price_currency": "BDT",
+      "price_pack": "per tablet",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/index.php/brands/29648/carmina-tablet",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 130,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "60 tablets per pack",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/index.php/brands/29648/carmina-tablet",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-29649",
@@ -991,7 +1017,30 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 70,
+      "price_currency": "BDT",
+      "price_pack": "100 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29649/carmina-syrup",
+      "price_verified_date": "2026-12-28",
+      "price_other_packs": [
+        {
+          "amount": 120,
+          "currency": "BDT",
+          "pack": "225 ml bottle",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/brands/29649/carmina-syrup"
+        },
+        {
+          "amount": 200,
+          "currency": "BDT",
+          "pack": "450 ml bottle",
+          "source": "MedEx",
+          "source_url": "https://medex.com.bd/brands/29649/carmina-syrup"
+        }
+      ]
     },
     {
       "id": "BD-MEDEX-28872",
@@ -1027,7 +1076,20 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 30,
+      "price_currency": "BDT",
+      "price_pack": "per tablet",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/brands/29647/calrip-tablet",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 300,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "10 tablets per strip",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/brands/29647/calrip-tablet",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-32191",
@@ -1051,7 +1113,14 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 75,
+      "price_currency": "BDT",
+      "price_pack": "100 ml bottle",
+      "price_type": "pack",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/index.php/brands/29720/braintel-syrup",
+      "price_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-29908",
@@ -1101,7 +1170,20 @@
       "t": "herbal",
       "a": [],
       "source_name": "User-provided Bangladesh medicine CSV export (MedEx-style catalogue)",
-      "source_url": "https://medex.com.bd/"
+      "source_url": "https://medex.com.bd/",
+      "price_amount": 20,
+      "price_currency": "BDT",
+      "price_pack": "per capsule",
+      "price_type": "unit",
+      "price_source": "MedEx",
+      "price_source_url": "https://medex.com.bd/index.php/brands/31985/bliss-140-mg-capsule/en",
+      "price_verified_date": "2026-12-28",
+      "price_strip_amount": 120,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "6 capsules per strip",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/index.php/brands/31985/bliss-140-mg-capsule/en",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-31650",
