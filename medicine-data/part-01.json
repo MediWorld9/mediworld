@@ -91,7 +91,13 @@
       "price_type": "unit",
       "price_source": "MedEx",
       "price_source_url": "https://medex.com.bd/brands/6171/a-clox-500-mg-capsule",
-      "price_verified_date": "2026-12-27"
+      "price_verified_date": "2026-12-27",
+      "price_strip_amount": 23.92,
+      "price_strip_currency": "BDT",
+      "price_strip_pack": "4 capsules per strip",
+      "price_strip_source": "MedEx",
+      "price_strip_source_url": "https://medex.com.bd/brands/6171/a-clox-500-mg-capsule",
+      "price_strip_verified_date": "2026-12-28"
     },
     {
       "id": "BD-MEDEX-14006",
